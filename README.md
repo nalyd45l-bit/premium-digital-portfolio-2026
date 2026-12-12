@@ -41,9 +41,16 @@ npm run build
 
 ## GitHub Pages
 
-Workflow `.github/workflows/deploy-pages.yml` автоматически собирает и публикует `dist` после push в `main`.
+Сейчас Pages в репозитории настроен на публикацию из корня ветки `main`. Поэтому готовый сайт также хранится в `docs/`, а корневой адрес автоматически открывает эту сборку. При изменении сайта выполните:
 
-В настройках репозитория Pages должен использовать источник **GitHub Actions**.
+```sh
+npm run build:pages-legacy
+git add docs
+git commit -m "Update GitHub Pages build"
+git push origin main
+```
+
+Workflow `.github/workflows/deploy-pages.yml` дополнительно проверяет production-сборку. Если в настройках репозитория переключить Pages на **GitHub Actions**, он сможет публиковать `dist` напрямую.
 
 ## Интеграции
 
