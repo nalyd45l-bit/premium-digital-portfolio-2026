@@ -9,7 +9,7 @@
 - React + TypeScript + Vite
 - GSAP / ScrollTrigger и Three.js предусмотрены архитектурой
 - адаптивный White Liquid Glass
-- два исходных MP4 без изменения видеоряда
+- `introduction.mp4` без изменения видеоряда; карьерная сцена на Three.js реагирует на прокрутку
 - редактируемые данные в `src/content/`
 
 ## Локальный запуск
@@ -32,7 +32,7 @@ npm run build
 - `src/components/` — общие компоненты.
 - `src/content/` — карьера, навыки, проекты и подтверждённые результаты.
 - `src/styles/` — визуальная система и адаптивность.
-- `public/videos/` — `introduction.mp4` и `professional-growth.mp4`.
+- `public/videos/` — `introduction.mp4` используется на первом экране; оригинал `professional-growth.mp4` сохранён в проекте, но больше не загружается на странице.
 - `public/source-materials/` — оригинальные материалы проектов.
 - `ASSET_INVENTORY.md` — каталог ресурсов и ссылок.
 - `CONTENT_AUDIT.md` — аудит подтверждённого контента.
