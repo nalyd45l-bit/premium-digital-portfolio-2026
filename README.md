@@ -50,7 +50,7 @@ git commit -m "Update GitHub Pages build"
 git push origin main
 ```
 
-Workflow `.github/workflows/deploy-pages.yml` дополнительно проверяет production-сборку. Если в настройках репозитория переключить Pages на **GitHub Actions**, он сможет публиковать `dist` напрямую.
+Workflow `.github/workflows/deploy-pages.yml` дополнительно публикует production-сборку и включает `docs/` как резервный путь. Это сохраняет работоспособность при обоих режимах Pages во время обновления CDN.
 
 ## Интеграции
 

@@ -30,7 +30,11 @@ jobs:
         with:
           enablement: true
       - run: npm ci
+      - run: npm run build:pages-legacy
       - run: npm run build
+      # Pages may still serve the legacy branch build while CDN caches update.
+      # Keep the fallback path available in the Actions artifact too.
+      - run: cp -a docs dist/docs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
