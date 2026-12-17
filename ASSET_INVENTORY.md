@@ -174,3 +174,8 @@ Manrope: `manrope-cyrillic.woff2`, `manrope-latin.woff2`, `manrope-latin-ext.wof
 ## Дополнение: публичное резюме и новые разделы
 
 По явному запросу автора исходный PDF-резюме скопирован без изменения байтов в `public/resume/dmitry-kozlov.pdf`. Сайт получает публичный доступ для скачивания без регистрации; приватная Google Таблица предложений при этом не публикуется. Исходные четыре изображения теперь показаны в разделе проектов. Добавлен оригинальный favicon Wildberries из `https://www.wildberries.ru/favicon.ico`; другие отсутствующие логотипы не рисовались. Подробности интеграций — в integrations/README.md.
+
+## Материалы обновлённого интерфейса
+
+- `public/icons/companies/cdek.svg` — исходный векторный знак, показанный на сайте CDEK EXPRESS. [Источник SVG](https://static.tildacdn.com/tild6231-3937-4230-a561-396661316165/CDEK_logo_green_69x1.svg).
+- Кант стеклянных поверхностей использует композитную CSS-маску из [rdev/liquid-glass-react](https://github.com/rdev/liquid-glass-react/blob/ac48eab18d1f7f444ae30002d240cae29c863a21/src/index.tsx). Лицензия MIT включена в сборку. Лестница построена кодом проекта.
