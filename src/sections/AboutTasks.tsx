@@ -1,32 +1,36 @@
 import { useEffect, useRef } from 'react';
-import {BarChart3,CreditCard,Database,Handshake,Settings2,Warehouse} from 'lucide-react';
 
-const tasks=[
-  {title:'Сопровождение сервисных партнёров',Icon:Handshake},
-  {title:'Качество и сверка данных',Icon:Database},
-  {title:'Учёт ККТ, ФН и SIM-карт',Icon:CreditCard},
-  {title:'Мониторинг оборудования и складов',Icon:Warehouse},
-  {title:'Аналитика и прогнозирование',Icon:BarChart3},
-  {title:'Цифровые инструменты и автоматизация',Icon:Settings2},
-] as const;
+export function AboutTasks() {
+  const heading = useRef<HTMLDivElement>(null);
 
-export function AboutTasks(){
-  const section = useRef<HTMLElement>(null);
   useEffect(() => {
-    const node = section.current!;
+    const node = heading.current!;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
-    function draw() {
-      frame = 0;
-      const offset = (innerHeight - node.getBoundingClientRect().top) / (innerHeight + node.offsetHeight);
-      node.style.setProperty('--wave-shift', (Math.min(1, Math.max(0, offset)) * 116 - 58) + 'px');
-    }
-    function schedule() { if (!motion.matches && !frame) frame = requestAnimationFrame(draw); }
+    let entrance: Animation | undefined;
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { schedule(); window.addEventListener('scroll', schedule, { passive:true }); }
-      else window.removeEventListener('scroll', schedule);
-    });
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (!motion.matches) {
+        entrance = node.animate([
+          { transform: 'translateY(-16px)', opacity: .35 },
+          { transform: 'translateY(0)', opacity: 1 },
+        ], { duration: 720, easing: 'cubic-bezier(.22,.7,.25,1)' });
+      }
+    }, { threshold: .35 });
+    const adapt = () => { if (motion.matches) entrance?.cancel(); };
     observer.observe(node);
-    return () => { observer.disconnect(); window.removeEventListener('scroll', schedule); cancelAnimationFrame(frame); };
+    motion.addEventListener('change', adapt);
+    return () => {
+      observer.disconnect();
+      entrance?.cancel();
+      motion.removeEventListener('change', adapt);
+    };
   }, []);
-  return <section ref={section} id="about" className="about-tasks" aria-labelledby="about-title"><div className="wrap"><div className="about-heading"><span className="eyebrow"><span className="tiny-line"/>ПРОФЕССИОНАЛЬНЫЙ ПРОФИЛЬ</span><h2 id="about-title">Обо мне. Человек за проектами.</h2></div><div className="task-lens glass"><div className="task-grid">{tasks.map(({title,Icon})=><article key={title}><span className="task-icon"><Icon size={23} strokeWidth={1.65}/></span><h3>{title}</h3></article>)}</div></div></div></section>}
+
+  return <section id="about" className="about-tasks" aria-labelledby="about-title">
+    <div ref={heading} className="wrap">
+      <span className="eyebrow">Профессиональный профиль</span>
+      <h2 id="about-title">Обо мне. Человек за проектами.</h2>
+    </div>
+  </section>;
+}
