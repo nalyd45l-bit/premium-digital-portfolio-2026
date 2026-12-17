@@ -57,6 +57,11 @@ export function Career() {
       frame = 0;
       const line = readingLine();
       const anchors = rows.map(row => row.getBoundingClientRect().top + 8);
+      // Keep reading rows below the transparent sticky sculpture on phones.
+      if (window.innerWidth <= 760) {
+        const overlap = Math.max(0, exhibit.current!.getBoundingClientRect().bottom - list.current!.getBoundingClientRect().top);
+        list.current!.style.setProperty('--exhibit-overlap', overlap + 'px');
+      }
       const i = anchors.findIndex(y => y > line) - 1;
       if (line < anchors[0]) { setProgress(0); return; }
       if (i < 0) { setProgress(1); return; }

@@ -381,3 +381,7 @@ button:disabled { opacity: .6; cursor: default; }
   .hero-video::after { content:''; position:absolute; inset:40% 0 0; pointer-events:none; background:linear-gradient(transparent,#1020288c); }
 }
 @media (prefers-reduced-motion:reduce) { .about-tasks::before { transform:rotate(-8deg); } }
+
+@media (max-width:760px) and (min-height:640px) {
+  .career-list { clip-path: inset(var(--exhibit-overlap,0px) -6px -6px); }
+}
