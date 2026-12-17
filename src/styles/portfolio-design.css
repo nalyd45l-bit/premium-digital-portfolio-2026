@@ -9,7 +9,7 @@
   --radius: clamp(24px, 3vw, 44px);
   --pad: clamp(20px, 3.2vw, 44px);
   --rim: 1.6px;
-  --glass-fill: linear-gradient(119deg, rgb(243 253 253 / .60), rgb(211 229 232 / .28) 51%, rgb(167 196 203 / .32));
+  --glass-fill: linear-gradient(119deg, rgb(246 255 255 / .19), rgb(223 241 244 / .05) 51%, rgb(145 185 193 / .13));
   color: var(--ink);
   background: #d3e0e1;
   font-weight: 500;
@@ -44,9 +44,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   border: 1px solid rgb(244 255 255 / .82);
   border-radius: var(--radius);
   box-shadow: inset 1px 1.5px 1px rgb(255 255 255 / .85), inset -1px -1px 1.5px rgb(76 108 116 / .31),
-    inset 0 0 16px rgb(233 250 251 / .24), 0 9px 26px -16px rgb(24 52 62 / .40);
+    inset 0 0 5px rgb(233 250 251 / .20), 0 9px 26px -16px rgb(24 52 62 / .40);
 }
-.glass { -webkit-backdrop-filter: blur(8px) saturate(115%); backdrop-filter: blur(8px) saturate(115%); }
+.glass { -webkit-backdrop-filter: saturate(110%); backdrop-filter: saturate(110%); }
 /* Edge-only specular reflection adapted from rdev/liquid-glass-react (MIT).
    The center remains transparent. See /licenses/liquid-glass-react.txt. */
 @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
@@ -68,7 +68,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   position: fixed; z-index: 10; top: max(14px, env(safe-area-inset-top)); inset-inline: 0;
   display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 5px 8px 5px 24px;
   min-height: 54px; border-radius: 100px; color: #f7ffff; --rim: 1px;
-  background: linear-gradient(112deg, rgb(32 58 67 / .75),rgb(35 54 62 / .67)); backdrop-filter: blur(14px);
+  background: linear-gradient(112deg, rgb(32 58 67 / .75),rgb(35 54 62 / .67)); backdrop-filter: saturate(110%);
 }
 .site-identity { font-size: 15px; font-weight: 750; letter-spacing: .035em; text-transform: uppercase; padding-block: 9px; }
 .workspace-nav { display: flex; align-items: center; }
@@ -84,9 +84,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .hero-content { padding-block: clamp(94px,13vh,145px) 42px; }
 .hero-panel {
   width: min(45%, 515px); padding: clamp(30px,3.8vw,60px); border-radius: clamp(48px,6.2vw,88px); --rim: 2.5px;
-  background: linear-gradient(109deg,rgb(218 245 250 / .66),rgb(238 249 246 / .50) 55%,rgb(209 230 232 / .30));
-  backdrop-filter: blur(3px) saturate(112%); -webkit-backdrop-filter: blur(3px) saturate(112%);
-  box-shadow: inset 3px 4px 4px #f4ffffb0, inset -4px -3px 6px #b6e7f2a6, inset 0 0 24px #e7f7ff85, 0 12px 40px -26px #0f323d;
+  background: linear-gradient(109deg,rgb(234 253 255 / .34),rgb(242 253 253 / .16) 55%,rgb(192 225 233 / .06));
+  backdrop-filter: saturate(112%); -webkit-backdrop-filter: saturate(112%);
+  box-shadow: inset 3px 4px 4px #f4ffffb0, inset -4px -3px 6px #b6e7f2a6, inset 0 0 7px #e7f7ff72, 0 12px 40px -26px #0f323d;
 }
 .hero .eyebrow { font-size: clamp(10px,.87vw,12px); letter-spacing: .07em; color: #1a3842; }
 .hero h1 { font-size: clamp(64px,6.8vw,101px); line-height: .96; letter-spacing: -.073em; font-weight: 730; margin: .35em 0 .30em; }
@@ -99,7 +99,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   font: inherit; font-size: 14px; font-weight: 730; line-height: 1.3; border-radius: 100px; text-align: center;
 }
 .button.dark { background: linear-gradient(155deg,#365058,#152c34 75%); color: #f4ffff; border-color: #cee3e5b3; }
-.resume-link { background: linear-gradient(115deg,#eefaf971,#ccdcdb48); color: #122e39; border: 1px solid #48636b; }
+.resume-link { background: linear-gradient(115deg,#eefaf933,#ccdcdb13); color: #122e39; border: 1px solid #48636b; }
 .resume-link svg { order: 2; }
 .resume-link small { font-size: 11px; font-weight: 550; }
 .hero-down { position: absolute; bottom: 24px; right: var(--gutter); display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #edffffb0; color: white; background: #1c35488c; }
@@ -114,7 +114,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .task-grid h3 { font-size: clamp(14px,1.25vw,17px); }
 .task-icon, .technology-mark, .company-mark {
   display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 15px; color: #285762;
-  background: linear-gradient(130deg,#f6ffffae,#a0c0c36b); border: 1px solid #f6ffffbf; box-shadow: inset 0 1px 1px white, 0 3px 8px #2c51571a;
+  background: linear-gradient(130deg,#f6ffff55,#a0c0c321); border: 1px solid #f6ffffbf; box-shadow: inset 0 1px 1px white, 0 3px 8px #2c51571a;
 }
 .career-layout { display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); align-items: start; gap: clamp(18px,3vw,45px); }
 .career-exhibit {
@@ -277,7 +277,7 @@ button:disabled { opacity: .6; cursor: default; }
   .hero-down { display: none; }
   .hero-actions { flex-direction: row; width: 100%; gap: 8px; margin-top: 17px; }
   .hero-actions > a { flex: 1; padding-inline: 8px; font-size: 12px; gap: 5px; }
-  .hero-panel { background: linear-gradient(113deg,rgb(223 244 246 / .91),rgb(230 243 242 / .75) 64%,rgb(204 228 231 / .66)); }
+
   .task-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .task-grid article { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 10px; }
   .task-grid article:nth-child(-n+4) { border-bottom: 1px solid #69848b4a; }
@@ -351,7 +351,10 @@ button:disabled { opacity: .6; cursor: default; }
   .hero-cta-long { display: none; }
   .hero-cta-short { display: inline; }
   .hero-actions > a { font-size: 14px; gap: 8px; }
-  .hero-panel { background: linear-gradient(110deg,#ddf2f4dd,#e4f2f0b5 58%,#c9e6e891); }
+  .hero-panel { color: #fff; background: linear-gradient(105deg,#142b35ab,#15283387 62%,#12263145); }
+  .hero-panel :is(h1,.eyebrow,.resume-link) { color: inherit; }
+  .hero-panel :is(h1,.eyebrow,.hero-position) { text-shadow: 0 1px 3px #10242dcc; }
+  .hero-panel .resume-link { background: #11283380; border-color: #e4f2f6aa; }
 }
 .mark-cdek { background: linear-gradient(145deg,#28534b,#1a3b38); }
 .mark-cdek img { width: 82%; max-width: 46px; }
