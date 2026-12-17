@@ -50,7 +50,7 @@ git commit -m "Update GitHub Pages build"
 git push origin main
 ```
 
-Workflow `.github/workflows/deploy-pages.yml` дополнительно публикует production-сборку и включает `docs/` как резервный путь. Это сохраняет работоспособность при обоих режимах Pages во время обновления CDN.
+При ручном запуске workflow `.github/workflows/deploy-pages.yml` публикует production-сборку и включает `docs/` как резервный путь. Это сохраняет работоспособность при обоих режимах Pages во время обновления CDN.
 
 ## Интеграции
 
