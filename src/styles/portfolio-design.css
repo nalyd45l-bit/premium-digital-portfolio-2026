@@ -22,7 +22,10 @@ main, .wrap, .wrap > *, .career-layout > *, .capability-shell > * { min-width: 0
 .cinematic-portfolio { position: relative; isolation: isolate; display: flow-root; }
 .cinematic-portfolio::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(110deg, rgb(222 235 234 / .84), rgb(216 230 232 / .58) 54%, rgb(186 206 209 / .68)), url('/images/office-continuum.webp') center / cover no-repeat;
+  background:
+    radial-gradient(ellipse at 92% 18%, #d7eced 0%, transparent 50%),
+    radial-gradient(ellipse at 10% 80%, #a8c1c6 0%, transparent 62%),
+    linear-gradient(125deg,#d9e3e5,#c6d6d9 46%,#92adb4);
 }
 ::selection { color: #0c3036; background: #b6e0d9; }
 a, button, summary, select { touch-action: manipulation; }
@@ -47,17 +50,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     inset 0 0 5px rgb(233 250 251 / .20), 0 9px 26px -16px rgb(24 52 62 / .40);
 }
 .glass { -webkit-backdrop-filter: saturate(110%); backdrop-filter: saturate(110%); }
-/* Edge-only specular reflection adapted from rdev/liquid-glass-react (MIT).
-   The center remains transparent. See /licenses/liquid-glass-react.txt. */
-@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
-  :is(.glass,.button,.tool-button,.project-tabs button,.icon-button)::before {
-    content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: var(--rim); pointer-events: none;
-    background: linear-gradient(137deg,#fff 2%,#edffff 12%,#7f9da654 26%,#ecffffb8 37%,#ffffff26 56%,#78939c8c 70%,#fff 88%,#d1f6fc 98%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude;
-  }
-}
 .eyebrow, .tools-label {
   display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 800;
   letter-spacing: .12em; text-transform: uppercase; line-height: 1.4; color: var(--secondary);
@@ -358,3 +350,34 @@ button:disabled { opacity: .6; cursor: default; }
 }
 .mark-cdek { background: linear-gradient(145deg,#28534b,#1a3b38); }
 .mark-cdek img { width: 82%; max-width: 46px; }
+
+/* Clear surfaces share the scene beneath them. Contrast lives in the ink. */
+.cinematic-portfolio :is(.glass,.button,.tool-button,.project-tabs button,.icon-button,.task-icon,.technology-mark,.company-mark,.play-control,.hero-down,.skill-tags span,.project-tech-tags span,.stage-nav button,.capability-categories button,.workspace-nav,.category-select select,.form-grid input,.form-grid select,.form-grid textarea,dialog,.cookie-consent button) {
+  border: 0; box-shadow: none; background: transparent;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.cinematic-portfolio .workspace-header { background: rgb(16 38 47 / .61); }
+.cinematic-portfolio :is(.button.dark,.project-tabs .selected,.image-inspect) { background: rgb(17 43 50 / .78); }
+.cinematic-portfolio .career-exhibit { color: var(--ink); }
+.play-control, .stage-nav button { color: var(--ink); }
+.cinematic-portfolio .stage-nav button[aria-current], .cinematic-portfolio .capability-categories button[aria-pressed=true] {
+  background: rgb(25 66 76 / .11); font-weight: 800;
+}
+.cinematic-portfolio :is(.mark-lifepay,.mark-cdek) { background: rgb(18 52 54 / .78); }
+.cinematic-portfolio :is(.form-grid input,.form-grid select,.form-grid textarea,.category-select select,.tool-button,.resume-link) { background: rgb(220 241 242 / .12); }
+.cinematic-portfolio .cookie-consent, dialog::backdrop { background: #d3e2e4f5; }
+.cinematic-portfolio .project-dialog > .dialog-top { background: #d3e2e4; border: 0; }
+.hero-content .hero-panel { background: transparent; }
+.hero-panel .resume-link { text-decoration: underline; text-underline-offset: 4px; }
+.about-tasks { position: relative; isolation: isolate; overflow: clip; }
+.about-tasks::before {
+  content: ''; pointer-events: none; position: absolute; z-index: -1; inset: -28% -16%;
+  background: repeating-radial-gradient(ellipse at 88% -105%,transparent 0 7.6%,#f1ffff70 7.9%,#86aab03d 8.5%,transparent 9.8%);
+  transform: translate3d(0,var(--wave-shift,0px),0) rotate(-8deg);
+}
+@media (max-width:760px) {
+  .cinematic-portfolio .workspace-nav.is-open { background: rgb(17 37 45 / .86); }
+  .hero-panel { text-shadow: 0 1px 5px #0e2028; }
+  .hero-video::after { content:''; position:absolute; inset:40% 0 0; pointer-events:none; background:linear-gradient(transparent,#1020288c); }
+}
+@media (prefers-reduced-motion:reduce) { .about-tasks::before { transform:rotate(-8deg); } }
