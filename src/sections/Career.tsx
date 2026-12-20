@@ -26,7 +26,7 @@ function CareerRow({ entry }: { entry: CareerEntry }) {
   </details>;
 }
 
-export function Career() {
+export function Career({profile, toggleProfile}: {profile: boolean; toggleProfile: () => void}) {
   const section = useRef<HTMLElement>(null);
   const exhibit = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLOListElement>(null);
@@ -109,7 +109,9 @@ export function Career() {
       <div className="career-layout">
         <div className="career-exhibit glass" ref={exhibit}>
           <h2>Опыт работы</h2>
-          <p>От координации перевозок до аналитики запасов и автоматизации работы с сервисными партнёрами.</p>
+          <p>Координирую перевозки, анализирую запасы и автоматизирую работу с партнёрами.</p>
+          <button className="profile-toggle" aria-expanded={profile} onClick={toggleProfile}>{profile ? 'Скрыть профиль' : 'Посмотреть профиль'} <ChevronDown size={15}/></button>
+          <details className="career-controls"><summary>Этапы карьеры <ChevronDown size={15}/></summary>
           <div className="exhibit-caption" hidden={reduceMotion}><span>{activeGroup[0].start.slice(0,4)}</span>
             <button type="button" className="play-control" aria-pressed={auto} onClick={() => { if (!auto && active === stages.length-1) go(0); setAuto(!auto); }}>
               {auto ? <Pause size={15} /> : <Play size={15} />} {auto ? 'Пауза' : 'Автопоказ'}
@@ -119,7 +121,7 @@ export function Career() {
           <nav className="stage-nav" aria-label="Перейти к этапу карьеры">{stages.map((group,i) =>
             <button key={group[0].id} type="button" aria-current={active === i ? 'step' : undefined}
               aria-label={group.map(entry => entry.name).join(' и ') + ', ' + group[0].period}
-              onClick={() => { setAuto(false); go(i); }}>{stageDates[i]}</button>)}</nav>
+              onClick={() => { setAuto(false); go(i); }}>{stageDates[i]}</button>)}</nav></details>
         </div>
         <ol className="career-list" ref={list}>{stages.map((group,i) =>
           <li key={group[0].id} className={'career-stop' + (i === active ? ' is-active' : '')}>

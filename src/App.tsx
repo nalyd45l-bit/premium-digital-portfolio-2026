@@ -16,6 +16,7 @@ const sections = [
 ] as const;
 
 export default function App() {
+  const [profile, setProfile] = useState(location.hash === "#about");
   const [menu, setMenu] = useState(false);
   const [active, setActive] = useState('');
   const header = useRef<HTMLElement>(null);
@@ -61,7 +62,12 @@ export default function App() {
       </nav>
     </header>
     <main id="main" tabIndex={-1}>
-      <Hero /><AboutTasks /><Career /><Skills /><Projects /><Results /><Contact />
+      <Hero />
+      {profile && <AboutTasks />}
+      <Career profile={profile} toggleProfile={() => {
+        setProfile(!profile);
+        requestAnimationFrame(() => document.getElementById(profile ? 'career' : 'about')?.scrollIntoView());
+      }} /><Skills /><Projects /><Results /><Contact />
     </main>
     <footer className="workspace-footer wrap">
       <span>Дмитрий Козлов · Ульяновск</span>

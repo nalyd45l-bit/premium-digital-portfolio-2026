@@ -3,11 +3,11 @@
   --secondary:#233550;
   --gutter:clamp(18px,5vw,86px);
   --width:1380px;
-  --silver:linear-gradient(112deg,#eef6ff65,#b7c9e333 44%,#ffffff52);
+  --silver:linear-gradient(116deg,#f7fbff70,#b7c9e342 38%,#ffffff72 66%,#b4c6de50 90%,#fff9);
   --shine:inset 1px 1px 2px #ffffffdf,inset -2px -2px 3px #ffffffbb,0 5px 16px -11px #293e61a1;
   background:#d3dff1;
 }
-.cinematic-portfolio::before {background:#d3dff1 url('/images/silver-wave.webp') center / cover}
+.cinematic-portfolio::before {background:linear-gradient(130deg,#d9e4f7,#b8cae2 27%,#e0e9f8 44%,#afc2dd 72%,#dce7fa)}
 .cinematic-portfolio header.workspace-header.glass {
   width:100%;top:0;padding:8px max(var(--gutter),calc((100vw - var(--width))/2));
   border-radius:0;color:var(--ink);background:linear-gradient(110deg,#e1ecfbcf,#c2d3e9e3);
@@ -69,13 +69,48 @@ main h2 {font-size:clamp(29px,3vw,46px);letter-spacing:-.055em;font-weight:800}
 .project-summary-row h3 {font-size:clamp(22px,2.2vw,34px);font-weight:800}
 .project-short-result p {display:none}
 .project-summary-row .text-link {margin-top:14px}
-.case-image {background:transparent;overflow:visible}
-.case-image img {height:clamp(200px,20vw,320px);filter:drop-shadow(0 13px 12px #20345338)}
-#projects .project-tabs {grid-column:2;grid-row:2;display:flex;gap:0;justify-content:center;margin:0}
-#projects .project-tabs button {display:grid;place-items:center;min-height:40px;width:40px;background:transparent;padding:0}
-.project-tabs strong {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.project-dot {width:11px;height:11px;border:1px solid #384e6f;border-radius:50%}
-.selected .project-dot {background:#08162b}
+
+.case-image {
+  width:90%;margin:0 auto 14px;padding:5px;border-radius:12px;overflow:visible;
+  background:linear-gradient(124deg,#6682a6,white 14%,#95b0ce 45%,white 85%,#6a84a1);
+  box-shadow:0 12px 20px -8px #2c436277,inset 0 0 2px #122443;
+  transform:perspective(980px) rotateY(-10deg) rotateX(-6deg) rotateZ(2deg);
+}
+.case-image::after {
+  content:"";position:absolute;top:99%;width:115%;height:10px;border-radius:2px 2px 60% 60%;
+  background:linear-gradient(90deg,#899bb3,white 6%,#adbed4 39%,#697f9a 48%,#acbfd4 58%,white 92%,#6d8aac);
+  box-shadow:0 5px 8px #425a7866,inset 0 -3px 2px #49607c80;
+}
+.case-image img {height:clamp(170px,16vw,270px);border-radius:8px;background:#d7e4f5}
+#projects .project-tabs {
+  grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;margin:18px 0 0;
+}
+#projects .section-heading {grid-row:1}
+#projects .project-tabs button {
+  min-width:0;background:var(--silver);box-shadow:var(--shine);padding:10px;gap:12px;
+  color:var(--ink);font-size:clamp(13px,1.1vw,17px);line-height:1.2;
+}
+#projects .project-tabs .selected {background:linear-gradient(145deg,#334b6e,#0b1930);color:white}
+.project-tabs img {width:35%;aspect-ratio:1.64;object-fit:cover;border-radius:8px;box-shadow:0 3px 9px #0f24412b}
+#career,#projects {position:relative;isolation:isolate}
+#career::before,#projects::before {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:url('/images/silver-wave.webp') center/100% 100% no-repeat;
+  mask-image:linear-gradient(black 80%,transparent);
+}
+#projects::before {transform:scaleX(-1);opacity:.58;mask-image:linear-gradient(transparent,black 43%,transparent)}
+.profile-toggle,.career-controls>summary {display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:13px;font-weight:700;background:none;padding:0}
+.profile-toggle[aria-expanded=true] svg,.career-controls[open]>summary svg {transform:rotate(180deg)}
+.career-controls {display:inline-block;vertical-align:top;margin-inline-start:15px}
+.career-controls[open] {display:block;margin:0}
+.career-controls .exhibit-caption {margin:0}
+@media (prefers-reduced-motion:no-preference) {
+  .case-image {transition:transform .45s}
+  .case-image:hover {transform:perspective(980px) rotateY(0deg) translateY(-4px)}
+  .project-presentation {animation:show-case .34s ease-out}
+  @keyframes show-case {from {opacity:.5;translate:0 6px}}
+}
 .outcomes {display:grid;grid-template-columns:repeat(4,1fr)}
 .outcomes details {padding:0 14px;border-left:1px solid #677c9e5e}
 .outcomes summary {display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.25}
@@ -103,7 +138,14 @@ main h2 {font-size:clamp(29px,3vw,46px);letter-spacing:-.055em;font-weight:800}
   .exhibit-caption>span {display:none}
   .career-marker {margin-left:4px}
   .contact-links {align-self:stretch}
-  .project-tabs {order:3}
+  #projects .project-tabs {order:3;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+  #projects .project-tabs button {padding:8px;gap:7px}
+  .case-image {width:min(86%,440px);transform:perspective(980px) rotateY(-6deg) rotateZ(1deg)}
+  .project-summary-row p {line-height:1.35;font-size:14px}
+  .project-summary-row .text-link {margin-top:10px;min-height:40px;padding:9px 18px}
+  #career::before {background-size:145% 75%;background-position:45% top;mask-image:linear-gradient(black 48%,transparent 75%)}
+  #career .career-list {gap:3px}
+  .career-row:not([open]) .role-copy>span {display:none}
   .project-presentation {display:block}
   .case-image img {height:240px}
   .outcomes {grid-template-columns:1fr 1fr;gap:15px}
@@ -117,19 +159,19 @@ main h2 {font-size:clamp(29px,3vw,46px);letter-spacing:-.055em;font-weight:800}
   .story-controls nav {flex-wrap:wrap}
   .story-controls button {font-size:12px;padding:6px}
   .story-copy h2 {font-size:clamp(30px,8.5vw,48px)}
-  .career-row summary {padding-block:11px}
+  .career-row summary {padding-block:7px}
   #career .career-row {padding-inline:12px;border-radius:16px}
   .role-copy {display:flex;flex-direction:column;align-items:start;gap:3px}
   .role-copy>span {border:0;padding:0;font-size:13px}
   .role-copy strong {order:-1}
   .featured-tools,.outcomes {grid-template-columns:1fr;gap:6px}
-  .featured-tool {gap:15px;padding:12px 18px}
+  .featured-tool {gap:15px;padding:8px 18px}
   .outcomes details {border:0;border-bottom:1px solid #728cb050;padding:9px}
   .outcomes summary {gap:20px}
   .outcomes strong {display:inline;margin-right:6px;font-size:19px}
   .contact-links {gap:0}
   .contact-buttons a {width:100%}
-  .case-image img {height:auto;max-height:300px}
+  .case-image img {height:min(45vw,235px)}
   .stage-nav {max-width:calc(100% - 104px)}
   .stage-nav button {font-size:11px}
 }
@@ -147,3 +189,21 @@ main h2 {font-size:clamp(29px,3vw,46px);letter-spacing:-.055em;font-weight:800}
   .role-copy small {grid-area:2/1/3/3}
   .workspace-nav a {font-size:11px;padding-inline:5px}
 }
+
+@media(max-width:540px){
+  #projects .project-tabs button {flex-direction:column;justify-content:flex-start;text-align:center;font-size:13px;border-radius:14px}
+  .project-tabs img {width:100%;height:clamp(50px,16vw,80px);object-position:top}
+  main h2,#career h2 {font-size:clamp(23px,6.6vw,32px)}
+  .career-exhibit p,.section-heading p {font-size:13px}
+  .profile-toggle,.career-controls>summary {font-size:12px}
+  .role-copy {gap:0}
+  .role-copy small {font-size:11px}
+  .career-row summary {gap:8px}
+  #career .company-mark {width:31px;height:31px}
+  .featured-tool small {margin-top:1px;font-size:12px}
+  main > section:is(#career,#skills,#projects,#results,#contact) {padding:16px 0}
+}
+html {--nav-height:66px;scroll-padding-top:var(--nav-height)}
+.workspace-header {min-height:var(--nav-height)}
+.profile-story {--story-top:var(--nav-height);scroll-margin-top:0}
+@media(max-width:760px){html {--nav-height:60px}}
