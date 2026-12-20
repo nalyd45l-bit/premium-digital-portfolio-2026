@@ -1,2 +1,21 @@
-import {results,siteCopy} from '../content/site';
-export function Results(){return <section id="results" className="portfolio-results"><div className="wrap"><div className="section-heading" data-reveal><div><span className="eyebrow">{siteCopy.results.eyebrow}</span><h2>{siteCopy.results.title}</h2></div></div><div className="company-results glass"><div className="result-company-label"><span className="status-dot"/>LIFE PAY<span>Оборудование · данные · автоматизация</span></div><div className="metrics-row">{results.slice(0,3).map(m=><article className="metric" key={m.label} data-reveal><div className="metric-value">{m.prefix&&<small>{m.prefix}</small>}<span data-count={m.value}>{m.value.toLocaleString('ru-RU')}</span>{m.suffix&&<span>{m.suffix}</span>}</div><h3>{m.label}</h3><p>{m.description}</p></article>)}</div></div><article className="armada-result glass" data-reveal><div><span className="eyebrow">АРМАДА-АВТО</span><h3>Дистрибьюторские компенсации</h3><p>{results[3].description}</p></div><div className="armada-number"><div className="metric-value"><span data-count="100">100</span><span>%</span></div><span>плановых компенсаций</span></div></article></div></section>}
+import { Boxes, ScanLine, CalendarDays, BadgeCheck } from 'lucide-react';
+import { results } from '../content/site';
+
+const symbols = [Boxes, ScanLine, CalendarDays, BadgeCheck];
+
+export function Results() {
+  return <section id="results" className="portfolio-results">
+    <div className="wrap">
+      <div className="section-heading"><h2>Результаты</h2><p>Показатели по направлениям работы.</p></div>
+      <div className="outcomes">{results.map((result, index) => {
+        const Icon = symbols[index];
+        return <details key={result.label}>
+          <summary><Icon size={28} strokeWidth={1.45}/><span><small>{result.company}</small>
+            <strong>{result.prefix}{result.value.toLocaleString('ru-RU')}{result.suffix}</strong>{result.label}</span>
+          </summary>
+          <p>{result.description}</p>
+        </details>;
+      })}</div>
+    </div>
+  </section>;
+}

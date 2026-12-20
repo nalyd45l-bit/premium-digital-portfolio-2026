@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BriefcaseBusiness, CarFront, ChevronDown, Pause, Play } from 'lucide-react';
-import { CareerAmbient } from '../components/CareerAmbient';
+
 import { career, type CareerEntry } from '../content/career';
 import { assetUrl } from '../lib/assetUrl';
 
@@ -105,15 +105,17 @@ export function Career() {
 
   return <section id="career" className="page-section" ref={section}>
     <div className="wrap">
-      <header className="section-heading"><span className="eyebrow">Профессиональный путь</span><h2>Опыт работы</h2></header>
+      
       <div className="career-layout">
         <div className="career-exhibit glass" ref={exhibit}>
-          <div className="exhibit-caption"><span>{activeGroup[0].start.slice(0,4)}</span>
+          <h2>Опыт работы</h2>
+          <p>От координации перевозок до аналитики запасов и автоматизации работы с сервисными партнёрами.</p>
+          <div className="exhibit-caption" hidden={reduceMotion}><span>{activeGroup[0].start.slice(0,4)}</span>
             <button type="button" className="play-control" aria-pressed={auto} onClick={() => { if (!auto && active === stages.length-1) go(0); setAuto(!auto); }}>
               {auto ? <Pause size={15} /> : <Play size={15} />} {auto ? 'Пауза' : 'Автопоказ'}
             </button>
           </div>
-          <CareerAmbient progress={reduceMotion ? active / (stages.length - 1) : progress} />
+
           <nav className="stage-nav" aria-label="Перейти к этапу карьеры">{stages.map((group,i) =>
             <button key={group[0].id} type="button" aria-current={active === i ? 'step' : undefined}
               aria-label={group.map(entry => entry.name).join(' и ') + ', ' + group[0].period}
@@ -121,7 +123,7 @@ export function Career() {
         </div>
         <ol className="career-list" ref={list}>{stages.map((group,i) =>
           <li key={group[0].id} className={'career-stop' + (i === active ? ' is-active' : '')}>
-            <div className="career-marker"><span />{group.length > 1 ? 'С 2025 · Параллельные направления' : group[0].start.slice(0,4)}</div>
+            <div hidden={group.length === 1} className="career-marker"><span />{group.length > 1 ? 'С 2025 · Параллельные направления' : group[0].start.slice(0,4)}</div>
             <div className="career-card glass">{group.map(entry => <CareerRow key={entry.id} entry={entry} />)}</div>
           </li>)}</ol>
       </div>

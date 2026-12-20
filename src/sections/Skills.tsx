@@ -4,6 +4,15 @@ import { TechnologyMark } from '../components/TechnologyMark';
 import { capabilities, technologyContexts } from '../content/capabilities';
 import { skillGroups, type Technology } from '../content/skills';
 
+const highlights = [
+  ['Excel', 'Анализ данных и отчётность'],
+  ['Google Sheets', 'Сверка реестров и заявок'],
+  ['Python', 'Боты и автоматизация проверок'],
+].map(([name, text]) => ({
+  tool: skillGroups.flatMap(group => group.items).find(item => item.name === name)!,
+  text,
+}));
+
 export function Skills() {
   const [groupId, setGroupId] = useState('analytics');
   const [selected, setSelected] = useState<Technology | null>(null);
@@ -18,6 +27,12 @@ export function Skills() {
   return <section id="skills" className="page-section">
     <div className="wrap">
       <header className="section-heading"><span className="eyebrow">Инструменты</span><h2>Навыки и технологии</h2></header>
+      <div className="featured-tools">
+        {highlights.map(({tool, text}) => <button key={tool.name} className="featured-tool" onClick={() => open(tool)} aria-haspopup="dialog">
+          <TechnologyMark technology={tool} /><span><strong>{tool.name}</strong><small>{text}</small></span>
+        </button>)}
+      </div>
+      <details className="skill-library"><summary>Все инструменты <ChevronDown size={16}/></summary>
       <div className="capability-shell glass">
         <nav className="capability-categories" aria-label="Направления навыков">
           {skillGroups.map(item => <button key={item.id} type="button" aria-pressed={groupId === item.id}
@@ -34,6 +49,7 @@ export function Skills() {
           <details className="examples"><summary>Задачи из практики <ChevronDown size={16}/></summary><ul>{capability.tasks.map(task => <li key={task}>{task}</li>)}</ul></details>
         </div>
       </div>
+      </details>
     </div>
     <dialog className="tool-dialog" ref={dialog} aria-labelledby="tool-name" onClose={() => setSelected(null)}
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>

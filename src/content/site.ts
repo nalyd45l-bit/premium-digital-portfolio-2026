@@ -1,7 +1,7 @@
 export const siteCopy={
  projects:{eyebrow:'Практика',title:'Избранные проекты',accent:'',intro:''},
  results:{eyebrow:'Результаты',title:'Мой вклад в работу команд',accent:''},
- contact:{eyebrow:'Контакты',title:'Обсудим вашу задачу?',accent:'',intro:'Открыт к предложениям в логистике, аналитике и автоматизации.'},
+ contact:{eyebrow:'Контакты',title:'Контакты',accent:'',intro:'Открыт к предложениям в логистике, аналитике и автоматизации.'},
  resume:{label:'Скачать резюме PDF',url:'/resume/dmitry-kozlov.pdf',filename:'Дмитрий Козлов — резюме.pdf'},
 };
 export const results=[

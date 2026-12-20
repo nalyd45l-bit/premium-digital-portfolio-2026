@@ -11,7 +11,7 @@ import { CookieConsent } from './components/CookieConsent';
 import { useSectionTracking } from './lib/sectionTracking';
 
 const sections = [
-  ['career', 'Опыт'], ['skills', 'Навыки'], ['projects', 'Проекты'],
+  ['career', 'Опыт работы'], ['skills', 'Навыки и технологии'], ['projects', 'Избранные проекты'],
   ['results', 'Результаты'], ['contact', 'Контакты'],
 ] as const;
 
