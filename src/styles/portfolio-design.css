@@ -23,9 +23,9 @@ main, .wrap, .wrap > *, .career-layout > *, .capability-shell > * { min-width: 0
 .cinematic-portfolio::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(ellipse at 92% 18%, #d7eced 0%, transparent 50%),
-    radial-gradient(ellipse at 10% 80%, #a8c1c6 0%, transparent 62%),
-    linear-gradient(125deg,#d9e3e5,#c6d6d9 46%,#92adb4);
+    linear-gradient(147deg,transparent 0 24%,#ffffff72 28%,#81949d35 28.3%,transparent 42%),
+    linear-gradient(31deg,transparent 39%,#8998a43d 49.7%,#fcffffad 50%,transparent 61%),
+    conic-gradient(from 224deg at 83% 30%,#e0e5e9,#eef1f4 14%,#b4bec8 27%,#f0f3f5 41%,#ced6dc 70%,#e0e5e9);
 }
 ::selection { color: #0c3036; background: #b6e0d9; }
 a, button, summary, select { touch-action: manipulation; }
@@ -388,4 +388,18 @@ button:disabled { opacity: .6; cursor: default; }
 
 @media (max-width:760px) and (min-height:640px) {
   .career-list { clip-path: inset(var(--exhibit-overlap,0px) -6px -6px); }
+}
+
+
+/* Directional reflections follow the optical layering in rdev/liquid-glass-react (MIT). */
+.cinematic-portfolio header.workspace-header.glass {
+  background: linear-gradient(110deg,#22313bef,#354653ec 65%,#24333eee);
+  box-shadow: 0 5px 16px -10px #0e253a80;
+}
+.cinematic-portfolio .career-card.glass, .cinematic-portfolio .career-exhibit.glass {
+  background: linear-gradient(118deg,#ffffff31,transparent 31%,#f4fcff18 63%,#8d9da820);
+  box-shadow: 0 9px 22px -19px #1c344d80;
+}
+@media (max-width:760px) {
+  .career-exhibit .stair-art { height:clamp(112px,31vw,151px); }
 }
