@@ -371,12 +371,12 @@ button:disabled { opacity: .6; cursor: default; }
 .hero-panel .resume-link { text-decoration: underline; text-underline-offset: 4px; }
 .about-tasks { position: relative; isolation: isolate; overflow: clip; }
 #about-title { margin-top: 12px; font-size: clamp(30px,4.2vw,58px); }
-.cinematic-portfolio .technology-mark {
+.cinematic-portfolio :is(.tool-button,.dialog-top) .technology-mark {
   background: radial-gradient(ellipse at 29% 14%, #ffffff75, transparent 40%),
     linear-gradient(132deg, transparent 34%, #eaffff54 48%, transparent 62%);
   box-shadow: 0 7px 16px -9px color-mix(in srgb, var(--tech-accent) 52%, transparent);
 }
-.tool-button:is(:hover, :focus-visible) .technology-mark {
+.cinematic-portfolio .tool-button:is(:hover, :focus-visible) .technology-mark {
   box-shadow: 0 5px 16px -5px color-mix(in srgb, var(--tech-accent) 46%, transparent);
 }
 @media (max-width:760px) {
