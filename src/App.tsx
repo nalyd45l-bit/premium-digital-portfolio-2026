@@ -23,6 +23,12 @@ export default function App() {
   const toggle = useRef<HTMLButtonElement>(null);
   useSectionTracking('full-page');
 
+  // Pages redirects into a dynamically imported app, after native anchor resolution.
+  useEffect(() => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('main section')) target.scrollIntoView();
+  }, []);
+
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
