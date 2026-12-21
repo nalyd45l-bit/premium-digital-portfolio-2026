@@ -16,6 +16,6 @@ export function Hero() {
         </div>
       </div>
     </div>
-    <a className="hero-down" href="#career" aria-label="Перейти к опыту работы"><ArrowDown /></a>
+    <a className="hero-down" href="#about" aria-label="Перейти к профессиональному развитию"><ArrowDown /></a>
   </section>;
 }

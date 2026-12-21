@@ -26,7 +26,7 @@ function CareerRow({ entry }: { entry: CareerEntry }) {
   </details>;
 }
 
-export function Career({profile, toggleProfile}: {profile: boolean; toggleProfile: () => void}) {
+export function Career() {
   const section = useRef<HTMLElement>(null);
   const exhibit = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLOListElement>(null);
@@ -110,7 +110,6 @@ export function Career({profile, toggleProfile}: {profile: boolean; toggleProfil
         <div className="career-exhibit glass" ref={exhibit}>
           <h2>Опыт работы</h2>
           <p>Координирую перевозки, анализирую запасы и автоматизирую работу с партнёрами.</p>
-          <button className="profile-toggle" aria-expanded={profile} onClick={toggleProfile}>{profile ? 'Скрыть профиль' : 'Посмотреть профиль'} <ChevronDown size={15}/></button>
           <details className="career-controls"><summary>Этапы карьеры <ChevronDown size={15}/></summary>
           <div className="exhibit-caption" hidden={reduceMotion}><span>{activeGroup[0].start.slice(0,4)}</span>
             <button type="button" className="play-control" aria-pressed={auto} onClick={() => { if (!auto && active === stages.length-1) go(0); setAuto(!auto); }}>

@@ -8,6 +8,7 @@ import { Projects } from './sections/Projects';
 import { Results } from './sections/Results';
 import { Contact } from './sections/Contact';
 import { CookieConsent } from './components/CookieConsent';
+import { usePortfolioMotion } from './lib/portfolioMotion';
 import { useSectionTracking } from './lib/sectionTracking';
 
 const sections = [
@@ -16,12 +17,12 @@ const sections = [
 ] as const;
 
 export default function App() {
-  const [profile, setProfile] = useState(location.hash === "#about");
   const [menu, setMenu] = useState(false);
   const [active, setActive] = useState('');
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   useSectionTracking('full-page');
+  usePortfolioMotion();
 
   // Pages redirects into a dynamically imported app, after native anchor resolution.
   useEffect(() => {
@@ -57,6 +58,13 @@ export default function App() {
   }, [menu]);
 
   return <div className="cinematic-portfolio">
+    {/* Edge refraction follows the SVG displacement technique in shuding/liquid-glass (MIT). */}
+    <svg className="optical-edge" aria-hidden="true" focusable="false">
+      <filter id="silver-refraction" colorInterpolationFilters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".012 .026" numOctaves="1" result="refraction" />
+        <feDisplacementMap in="SourceGraphic" in2="refraction" scale="10" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
     <a className="skip-link" href="#main">Перейти к содержимому</a>
     <header className="workspace-header glass" ref={header}>
       <a className="site-identity" href="#intro" onClick={() => setMenu(false)}>Дмитрий Козлов</a>
@@ -69,11 +77,8 @@ export default function App() {
     </header>
     <main id="main" tabIndex={-1}>
       <Hero />
-      {profile && <AboutTasks />}
-      <Career profile={profile} toggleProfile={() => {
-        setProfile(!profile);
-        requestAnimationFrame(() => document.getElementById(profile ? 'career' : 'about')?.scrollIntoView());
-      }} /><Skills /><Projects /><Results /><Contact />
+      <AboutTasks />
+      <Career /><Skills /><Projects /><Results /><Contact />
     </main>
     <footer className="workspace-footer wrap">
       <span>Дмитрий Козлов · Ульяновск</span>

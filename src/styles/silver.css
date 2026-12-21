@@ -22,13 +22,6 @@
 .hero-panel {text-shadow:0 1px 10px #ecf6ff80}
 .hero h1 {font-weight:800}
 .hero-video::before {content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#dae9fa6b,transparent 58%)}
-.profile-story-scene,.story-images {background:transparent;color:var(--ink)}
-.story-glass {background:linear-gradient(90deg,#d9e7f8e6 0%,#d1e2f5ba 29%,transparent 73%)}
-.story-heading .eyebrow,.story-copy p,.story-controls button,.story-next {color:var(--ink)}
-.story-copy h2 {font-size:clamp(34px,5.3vw,75px);letter-spacing:-.055em;font-weight:800}
-.story-art:not(.story-art-0) img {box-shadow:0 20px 34px -19px #1c3659a6}
-.story-controls button,.story-next {background:#e5effabf;box-shadow:var(--shine)}
-.story-controls button[aria-current] {background:#192c49;color:white}
 main > section:is(#career,#skills,#projects,#results,#contact) {padding:clamp(22px,3vw,44px) 0;border-top:1px solid #ffffff96}
 main h2 {font-size:clamp(29px,3vw,46px);letter-spacing:-.055em;font-weight:800}
 .section-heading,.contact-main .eyebrow {margin:0}
@@ -100,9 +93,9 @@ main h2 {font-size:clamp(29px,3vw,46px);letter-spacing:-.055em;font-weight:800}
   mask-image:linear-gradient(black 80%,transparent);
 }
 #projects::before {transform:scaleX(-1);opacity:.58;mask-image:linear-gradient(transparent,black 43%,transparent)}
-.profile-toggle,.career-controls>summary {display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:13px;font-weight:700;background:none;padding:0}
-.profile-toggle[aria-expanded=true] svg,.career-controls[open]>summary svg {transform:rotate(180deg)}
-.career-controls {display:inline-block;vertical-align:top;margin-inline-start:15px}
+.career-controls {display:block;margin-top:8px}
+.career-controls>summary {display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:13px;font-weight:700}
+.career-controls[open]>summary svg {transform:rotate(180deg)}
 .career-controls[open] {display:block;margin:0}
 .career-controls .exhibit-caption {margin:0}
 @media (prefers-reduced-motion:no-preference) {
@@ -155,10 +148,6 @@ main h2 {font-size:clamp(29px,3vw,46px);letter-spacing:-.055em;font-weight:800}
   .hero-video::before {display:none}
   .hero-panel {text-shadow:0 2px 8px #08182f}
   .cinematic-portfolio .hero-panel .resume-link {background:#253e5d99}
-  .story-glass {background:linear-gradient(0deg,#d9e6f9 4%,#e0ebf9f2 32%,transparent 66%)}
-  .story-controls nav {flex-wrap:wrap}
-  .story-controls button {font-size:12px;padding:6px}
-  .story-copy h2 {font-size:clamp(30px,8.5vw,48px)}
   .career-row summary {padding-block:7px}
   #career .career-row {padding-inline:12px;border-radius:16px}
   .role-copy {display:flex;flex-direction:column;align-items:start;gap:3px}
@@ -195,7 +184,6 @@ main h2 {font-size:clamp(29px,3vw,46px);letter-spacing:-.055em;font-weight:800}
   .project-tabs img {width:100%;height:clamp(50px,16vw,80px);object-position:top}
   main h2,#career h2 {font-size:clamp(23px,6.6vw,32px)}
   .career-exhibit p,.section-heading p {font-size:13px}
-  .profile-toggle,.career-controls>summary {font-size:12px}
   .role-copy {gap:0}
   .role-copy small {font-size:11px}
   .career-row summary {gap:8px}
@@ -205,5 +193,4 @@ main h2 {font-size:clamp(29px,3vw,46px);letter-spacing:-.055em;font-weight:800}
 }
 html {--nav-height:66px;scroll-padding-top:var(--nav-height)}
 .workspace-header {min-height:var(--nav-height)}
-.profile-story {--story-top:var(--nav-height);scroll-margin-top:0}
 @media(max-width:760px){html {--nav-height:60px}}
