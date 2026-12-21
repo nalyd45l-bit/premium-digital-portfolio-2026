@@ -58,13 +58,6 @@ export default function App() {
   }, [menu]);
 
   return <div className="cinematic-portfolio">
-    {/* Edge refraction follows the SVG displacement technique in shuding/liquid-glass (MIT). */}
-    <svg className="optical-edge" aria-hidden="true" focusable="false">
-      <filter id="silver-refraction" colorInterpolationFilters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency=".012 .026" numOctaves="1" result="refraction" />
-        <feDisplacementMap in="SourceGraphic" in2="refraction" scale="10" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </svg>
     <a className="skip-link" href="#main">Перейти к содержимому</a>
     <header className="workspace-header glass" ref={header}>
       <a className="site-identity" href="#intro" onClick={() => setMenu(false)}>Дмитрий Козлов</a>
