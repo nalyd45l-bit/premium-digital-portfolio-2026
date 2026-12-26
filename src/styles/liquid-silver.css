@@ -233,26 +233,11 @@
   --bevel: 1.5px;
 }
 
-/* Continuous silver backdrop, with the grid fading into the page margins. */
-.portfolio-gallery {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 98% 20%,#abbdd49c,transparent 37%),
-    radial-gradient(ellipse at 6% 60%,#eef4fbad,transparent 48%),
-    linear-gradient(113deg,#cad5e1,#e3eaf0 43%,#c2cfdd);
+/* A single optical surface behind every section after the introduction. */
+.cinematic-portfolio::before {
+  background: #bdcddd url('/images/optical-silver.webp') center / cover no-repeat;
 }
-.portfolio-gallery::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image: linear-gradient(90deg,#54738d19 1px,transparent 1px),
-    linear-gradient(#54738d19 1px,transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(100deg,#000,transparent 43%,#0009);
-}
+.portfolio-gallery { position:relative; isolation:isolate; }
 .portfolio-gallery > section {
   background: transparent;
   border: 0;
@@ -329,7 +314,7 @@
 .cinematic-portfolio .workspace-nav a { margin-inline:2px; border-radius:100px; }
 .cinematic-portfolio .workspace-nav.is-open {background:#dce7f1e0;backdrop-filter:blur(8px);}
 @media(max-width:760px) {
-  .portfolio-gallery::before {background-size:44px 44px;}
+
   #projects .project-tabs button {text-align:left;align-items:stretch;}
   #projects .project-tabs strong {padding:2px 3px;}
 }
@@ -338,4 +323,36 @@
   background:var(--clear-glass);
   color:var(--ink);
   box-shadow:var(--clear-shadow);
+}
+
+#about .growth-layout { align-items:start;grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+#about .growth-layout>h2 { max-width:12ch; font-size:clamp(34px,5vw,70px); }
+#about .growth-panel { padding:clamp(18px,2.4vw,36px); border-radius:24px;
+  background:var(--clear-glass); box-shadow:var(--clear-shadow); }
+#about .growth-panel h3 { font-size:clamp(22px,2.2vw,34px); }
+:root {
+  --clear-glass:linear-gradient(147deg,#ffffff1a,transparent 28% 78%,#a7c7df14);
+  --clear-shadow:inset 0 1px 1px #ffffff94,inset 0 -1px 2px #536e8b44,0 5px 12px -10px #1834567a;
+}
+.cinematic-portfolio header.workspace-header.glass,
+.cinematic-portfolio .workspace-nav.is-open {
+  background:linear-gradient(120deg,#e1edf957,#d2e3f23d);
+  backdrop-filter:blur(3px) saturate(112%);
+  -webkit-backdrop-filter:blur(3px) saturate(112%);
+}
+.cinematic-portfolio .workspace-nav.is-open a { background:#e4effa39; }
+.cinematic-portfolio :is(.tool-dialog,.project-dialog,.cookie-consent) {
+  background:linear-gradient(135deg,#eff6ffad,#c8dbea91);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+}
+.cinematic-portfolio dialog::backdrop { background:#aebfd27a; backdrop-filter:blur(5px); }
+.cinematic-portfolio .project-dialog>.dialog-top { background:#d3e2eca6; backdrop-filter:blur(8px); }
+@media(max-width:840px) {
+  #about .growth-layout { grid-template-columns:1fr; }
+  #about .growth-layout>h2 {max-width:none;}
+}
+@media(max-width:480px) {
+  #about .growth-controls nav {display:flex;flex-wrap:wrap;border-radius:20px;}
+  #about .growth-controls button {flex:1 1 88px;}
+  #about .growth-layout>h2 {font-size:clamp(27px,7vw,34px);}
 }
