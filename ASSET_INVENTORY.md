@@ -179,3 +179,7 @@ Manrope: `manrope-cyrillic.woff2`, `manrope-latin.woff2`, `manrope-latin-ext.wof
 
 - `public/icons/companies/cdek.svg` — исходный векторный знак, показанный на сайте CDEK EXPRESS. [Источник SVG](https://static.tildacdn.com/tild6231-3937-4230-a561-396661316165/CDEK_logo_green_69x1.svg).
 - Кант стеклянных поверхностей использует композитную CSS-маску из [rdev/liquid-glass-react](https://github.com/rdev/liquid-glass-react/blob/ac48eab18d1f7f444ae30002d240cae29c863a21/src/index.tsx). Лицензия MIT включена в сборку. Лестница построена кодом проекта.
+
+### Ноутбук из авторского HTML-макета
+
+Композиция, изображение ноутбука, бейдж и шрифты взяты из присланного `laptop-portfolio-1.html`. В `public/laptop/` хранятся локальные WebP-копии изображений и файлы шрифтов. Карточка сотрудника использует существующий портрет `public/source-materials/assets/dmitry-kozlov-cf7163d559.jpg` до получения нового фото. Четыре изображения внутри экрана берутся из каталога исходных проектов. Видеознакомство открывает оригинал `public/videos/introduction.mp4`.

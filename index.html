@@ -2,7 +2,6 @@
 const portfolioBase = '%BASE_URL%';
 if (portfolioBase.startsWith('/')) {
   for (const [rel, path, as] of [
-    ['preload', 'images/introduction-poster.jpg', 'image'],
     ['preload', 'assets/fonts/manrope-cyrillic.woff2', 'font'],
     ['icon', 'favicon.svg', '']
   ]) {
@@ -14,4 +13,4 @@ if (portfolioBase.startsWith('/')) {
     document.head.append(link);
   }
 }
-</script></head><body><div id="root"></div><script type="module">const root='/premium-digital-portfolio-2026';if(location.hostname==='nalyd45l-bit.github.io'&&location.pathname.replace(/\/+$/,'')===root){location.replace(`${root}/docs/${location.search}${location.hash}`)}else{import('/src/main.tsx')}</script></body></html>
+</script></head><body><div id="root"></div><script type="module">const root='/premium-digital-portfolio-2026';if(location.hostname==='nalyd45l-bit.github.io'&&location.pathname.replace(/\/+$/,'')===root){location.replace(`${root}/docs/${location.search}${location.hash}`)}else if(location.hash || new URLSearchParams(location.search).get('view')==='office'){import('/src/main.tsx')}else{import('/src/laptop/start.tsx')}</script></body></html>
