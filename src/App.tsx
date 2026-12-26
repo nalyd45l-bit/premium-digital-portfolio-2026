@@ -72,8 +72,14 @@ export default function App() {
     </header>
     <main id="main" tabIndex={-1}>
       <Hero />
-      <AboutTasks />
-      <Career /><Skills /><Projects /><Results /><Contact />
+      <div className="portfolio-gallery">
+        <AboutTasks />
+        <Career />
+        <Skills />
+        <Projects />
+        <Results />
+        <Contact />
+      </div>
     </main>
     <footer className="workspace-footer wrap">
       <span>Дмитрий Козлов · Ульяновск</span>

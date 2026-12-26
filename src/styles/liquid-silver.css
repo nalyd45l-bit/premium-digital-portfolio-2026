@@ -223,15 +223,6 @@
   padding-inline: 12px;
   --bevel: 1.5px;
 }
-#intro .hero-actions .button,.growth-controls button[aria-pressed=true] {
-  background: radial-gradient(ellipse at var(--reflection-x) -48%,#fff 10%,transparent 68%),
-    linear-gradient(178deg,#e3f0fa,#f4fbff 37%,#c2d5e5 69%,#e8f4fa);
-}
-#intro .hero-actions .resume-link,.cinematic-portfolio .growth .story-link,
-#projects .project-tabs .selected,.cinematic-portfolio .text-link {
-  background: radial-gradient(ellipse at var(--reflection-x) -66%,#e8f5ff 1%,#708aa4a6 42%,transparent 70%),
-    linear-gradient(175deg,#344f6be6,#1a3148ed 58%,#34516de8);
-}
 @media (prefers-reduced-motion:no-preference) {
   .cinematic-portfolio :is(.featured-tool,.tool-button,.growth-controls button,.project-tabs button,.hero-actions a):active {
     scale: .975;
@@ -240,4 +231,111 @@
 .cinematic-portfolio :is(.growth-controls button:not([aria-pressed=true]),.workspace-menu)::after {
   opacity: .46;
   --bevel: 1.5px;
+}
+
+/* Continuous silver backdrop, with the grid fading into the page margins. */
+.portfolio-gallery {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 98% 20%,#abbdd49c,transparent 37%),
+    radial-gradient(ellipse at 6% 60%,#eef4fbad,transparent 48%),
+    linear-gradient(113deg,#cad5e1,#e3eaf0 43%,#c2cfdd);
+}
+.portfolio-gallery::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: linear-gradient(90deg,#54738d19 1px,transparent 1px),
+    linear-gradient(#54738d19 1px,transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(100deg,#000,transparent 43%,#0009);
+}
+.portfolio-gallery > section {
+  background: transparent;
+  border: 0;
+  padding-block: clamp(29px,4.8vw,72px);
+}
+.portfolio-gallery > section + section::after {
+  content: "";
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  height: 1px;
+  background: linear-gradient(90deg,#637c9652, #ffffffa1 65%,transparent);
+  pointer-events: none;
+}
+.portfolio-gallery > section { position: relative; }
+.portfolio-gallery :is(#projects,#career)::before { content: none; }
+.portfolio-gallery .growth-visual { border-radius: 12px; }
+.portfolio-gallery .career-list { row-gap: 8px; }
+.portfolio-gallery .outcomes { gap: clamp(8px,1vw,18px); }
+.portfolio-gallery .outcomes details { padding: clamp(12px,1.3vw,20px); }
+.portfolio-gallery .case-image {
+  transform: none;
+  padding: 0;
+  background: transparent;
+  box-shadow: 0 16px 27px -19px #1c344f85;
+}
+.portfolio-gallery .case-image::after { content: none; }
+.portfolio-gallery .case-image img { background: transparent; }
+@media (min-width:881px) {
+  #projects>.wrap { grid-template-columns: 1fr; gap: 20px; }
+  #projects .section-heading,#projects .project-presentation,#projects .project-tabs {
+    grid-column:1; grid-row:auto;
+  }
+  #projects .section-heading>div { display:flex;align-items:baseline;gap:32px; }
+  #projects .section-heading p { max-width:42ch; }
+  #projects .project-presentation { grid-row:2; grid-template-columns:55% 1fr; }
+  #projects .project-tabs { grid-row:3; margin-top:0; }
+  #projects .case-image { width:100%;margin:0; }
+  #projects .case-image img { height:clamp(210px,21vw,320px); }
+}
+:root {
+  --clear-glass: radial-gradient(ellipse at var(--reflection-x) -75%,#ffffff40,transparent 67%),
+    linear-gradient(155deg,#ffffff12,transparent 45%,#7993b212);
+  --clear-shadow: inset 0 1px 1px #ffffff94,inset 0 -1px 2px #536e8b44,
+    0 4px 10px -8px #18345688;
+}
+/* ID specificity covers the earlier per-section CTA and selected-state rules. */
+#main :is(button:not(.case-image),.story-link,.text-link,.button,.resume-link,.hero-down,.contact-links a,
+  .career-row,.outcomes details,.offer-panel,.growth-controls nav,.career-controls>summary,.skill-library>summary),
+.cinematic-portfolio :is(.workspace-menu,.workspace-nav a,.cookie-consent button,.workspace-footer button) {
+  background:var(--clear-glass);
+  color:var(--ink);
+  box-shadow:var(--clear-shadow);
+  -webkit-backdrop-filter:saturate(115%) blur(1px);
+  backdrop-filter:saturate(115%) blur(1px);
+  --bevel:1.75px;
+}
+#main #intro .hero-actions a,#main #intro .hero-down {
+  color:white;
+  background:var(--clear-glass);
+  text-shadow:0 1px 4px #081524;
+  box-shadow:var(--clear-shadow);
+  backdrop-filter:saturate(115%) blur(1px);
+}
+#main :is([aria-selected=true],[aria-pressed=true],[aria-current=step]) {
+  outline:1.5px solid #405b78;
+  outline-offset:-3px;
+  font-weight:800;
+}
+.cinematic-portfolio header.workspace-header.glass {
+  background: linear-gradient(110deg,#e1edf9a8,#d5e4f38a);
+  backdrop-filter: blur(7px) saturate(115%);
+  -webkit-backdrop-filter: blur(7px) saturate(115%);
+}
+.cinematic-portfolio .workspace-nav a { margin-inline:2px; border-radius:100px; }
+.cinematic-portfolio .workspace-nav.is-open {background:#dce7f1e0;backdrop-filter:blur(8px);}
+@media(max-width:760px) {
+  .portfolio-gallery::before {background-size:44px 44px;}
+  #projects .project-tabs button {text-align:left;align-items:stretch;}
+  #projects .project-tabs strong {padding:2px 3px;}
+}
+#main #projects .project-tabs button,
+#main #career .career-row,#main #skills :is(.tool-button,.featured-tool) {
+  background:var(--clear-glass);
+  color:var(--ink);
+  box-shadow:var(--clear-shadow);
 }
