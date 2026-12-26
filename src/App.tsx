@@ -8,6 +8,7 @@ import { Projects } from './sections/Projects';
 import { Results } from './sections/Results';
 import { Contact } from './sections/Contact';
 import { CookieConsent } from './components/CookieConsent';
+import { useGlassReflections } from './lib/glassReflections';
 import { usePortfolioMotion } from './lib/portfolioMotion';
 import { useSectionTracking } from './lib/sectionTracking';
 
@@ -23,6 +24,7 @@ export default function App() {
   const toggle = useRef<HTMLButtonElement>(null);
   useSectionTracking('full-page');
   usePortfolioMotion();
+  useGlassReflections();
 
   // Pages redirects into a dynamically imported app, after native anchor resolution.
   useEffect(() => {

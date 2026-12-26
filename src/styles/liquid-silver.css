@@ -177,3 +177,67 @@
     filter: brightness(1.09);
   }
 }
+
+/* The high-curvature perimeter reflects the scene, while the central
+   surface only picks up a broad highlight. Text stays in its own plane. */
+:root {
+  --reflection-x: 48%;
+  --reflection-y: 56%;
+  --reflection-angle: 155deg;
+  --studio-reflection: url('/images/silver-wave.webp');
+  --bevel: 3px;
+  --lens-fill: radial-gradient(ellipse at var(--reflection-x) -75%,#ffffffdf,transparent 71%),
+    linear-gradient(176deg,#eff9ff6b,#d8e6f936 37%,#92abc43a 60%,#dfedfa5e);
+}
+.cinematic-portfolio :where(.career-row,.featured-tool,.tool-button,.project-tabs button,
+  .outcomes details,.offer-panel,.contact-links a,.growth-controls nav,.growth-controls button,
+  .icon-button,.story-link,.text-link,.button,.resume-link,.capability-categories button,
+  .stage-nav button,.play-control,.skill-library>summary,.career-controls>summary,.cookie-consent button) {
+  position: relative;
+}
+.cinematic-portfolio :is(.workspace-header,.career-row,.featured-tool,.tool-button,.project-tabs button,
+  .outcomes details,.offer-panel,.contact-links a,.growth-controls nav,.growth-controls button,
+  .icon-button,.story-link,.text-link,.button,.resume-link,.capability-categories button,
+  .stage-nav button,.play-control,.skill-library>summary,.career-controls>summary,
+  .cookie-consent button,.tool-dialog,.project-dialog)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: var(--bevel);
+  background-image:
+    linear-gradient(var(--reflection-angle),#ffffffd9 0%,transparent 18%,#203957a3 27%,#f6ffffeb 32%,transparent 43% 74%,#f9ffffd9 82%,#34597ca6 95%),
+    var(--film-reflection,var(--studio-reflection));
+  background-size: 155% 130%, 170% 270%;
+  background-position: var(--reflection-x) var(--reflection-y);
+  filter: saturate(.35) contrast(1.23);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.cinematic-portfolio .workspace-header { --bevel: 1.5px; }
+.cinematic-portfolio :is(.career-controls>summary,.skill-library>summary,.play-control,.stage-nav button) {
+  border-radius: 100px;
+  padding-inline: 12px;
+  --bevel: 1.5px;
+}
+#intro .hero-actions .button,.growth-controls button[aria-pressed=true] {
+  background: radial-gradient(ellipse at var(--reflection-x) -48%,#fff 10%,transparent 68%),
+    linear-gradient(178deg,#e3f0fa,#f4fbff 37%,#c2d5e5 69%,#e8f4fa);
+}
+#intro .hero-actions .resume-link,.cinematic-portfolio .growth .story-link,
+#projects .project-tabs .selected,.cinematic-portfolio .text-link {
+  background: radial-gradient(ellipse at var(--reflection-x) -66%,#e8f5ff 1%,#708aa4a6 42%,transparent 70%),
+    linear-gradient(175deg,#344f6be6,#1a3148ed 58%,#34516de8);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .cinematic-portfolio :is(.featured-tool,.tool-button,.growth-controls button,.project-tabs button,.hero-actions a):active {
+    scale: .975;
+  }
+}
+.cinematic-portfolio :is(.growth-controls button:not([aria-pressed=true]),.workspace-menu)::after {
+  opacity: .46;
+  --bevel: 1.5px;
+}
