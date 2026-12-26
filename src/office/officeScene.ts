@@ -9,7 +9,7 @@ const bounds: Bounds[] = [
   [2.4, 5.25, -10.55, -8.35],
   [-6.4, -4.7, -7, -5.2],
   [4.7, 6.4, -7, -5.25],
-  [-.52, .72, -9.05, -8.35],
+  [-1.54, .23, -4.18, -3.05],
   [-7.2, -5.7, -12.9, -11.6],
   [5.86, 7.3, -12.9, -11.6],
 ];
@@ -36,9 +36,9 @@ export function createOfficeScene(surface: HTMLDivElement, markers: HTMLButtonEl
   scene.fog = new T.FogExp2('#405b80', .012);
   const camera = new T.PerspectiveCamera(63, 1, .06, 170);
   camera.rotation.order = 'YXZ';
-  camera.position.set(0, 1.68, -.2);
+  camera.position.set(0, 1.68, -1.35);
   let yaw = 0;
-  let pitch = -.025;
+  let pitch = -.06;
   let walking = 0;
   let sidestep = 0;
   let frame = 0;
@@ -48,6 +48,10 @@ export function createOfficeScene(surface: HTMLDivElement, markers: HTMLButtonEl
   let disposed = false;
   let needsRender = true;
   let lastView = "";
+  let personVideo: HTMLVideoElement | undefined;
+  let motionFrame = -1;
+  let personGroup: T.Group | undefined;
+  let avatarCleanup = () => {};
   const point = new T.Vector3();
   const relative = new T.Vector3();
   const keys = new Set<string>();
@@ -125,6 +129,47 @@ export function createOfficeScene(surface: HTMLDivElement, markers: HTMLButtonEl
   }
   box(scene, carpet, 0, .008, -.65, 3.65, .015, 3.85);
 
+  // The reference composition is a photographic arrival layer. It gives way
+  // to the actual room geometry as the visitor moves away from the entrance.
+  const arrivalUniforms = {
+    picture: { value: null as T.Texture | null },
+    strength: { value: 0 },
+    viewport: { value: 1.78 },
+    imageAspect: { value: 1.78 },
+  };
+  const arrivalMaterial = new T.ShaderMaterial({
+    uniforms: arrivalUniforms, transparent: true, depthTest: false, depthWrite: false,
+    vertexShader: `varying vec2 v; void main(){v=uv; gl_Position=vec4(position.xy,0.,1.);}`,
+    fragmentShader: `
+      varying vec2 v;
+      uniform sampler2D picture;
+      uniform float strength, viewport, imageAspect;
+      void main() {
+        vec2 face = v - .5;
+        if (viewport < imageAspect) {
+          face.x *= viewport / imageAspect;
+          face.x -= .11 * (1. - viewport / imageAspect);
+        } else {
+          face.y *= imageAspect / viewport;
+        }
+        vec4 photo = texture2D(picture,face + .5);
+        gl_FragColor = vec4(photo.rgb, strength);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const arrival = new T.Mesh(new T.PlaneGeometry(2, 2), arrivalMaterial);
+  arrival.renderOrder = 20;
+  arrival.frustumCulled = false;
+  arrival.visible = false;
+  scene.add(arrival);
+  new T.TextureLoader().load(assetUrl('/images/office-interior.webp'), map => {
+    if (disposed) { map.dispose(); return; }
+    map.colorSpace = T.SRGBColorSpace;
+    arrivalUniforms.picture.value = map;
+    arrivalUniforms.imageAspect.value = map.image.width / map.image.height;
+    needsRender = true;
+  });
+
   const sky = new T.Mesh(new T.SphereGeometry(130, 24, 16),
     new T.ShaderMaterial({
       side: T.BackSide, depthWrite: false,
@@ -143,11 +188,27 @@ export function createOfficeScene(surface: HTMLDivElement, markers: HTMLButtonEl
     }
   });
   const skyline = new T.MeshBasicMaterial({ map: facade, fog: true });
+  const cityFallback = new T.Group();
+  scene.add(cityFallback);
+  const city = new T.Mesh(new T.PlaneGeometry(86, 48.375),
+    new T.MeshBasicMaterial({ toneMapped: false, fog: false }));
+  city.position.set(0, -2.4, -44);
+  city.visible = false;
+  scene.add(city);
+  new T.TextureLoader().load(assetUrl('/images/office-skyline.webp'), map => {
+    if (disposed) { map.dispose(); return; }
+    map.colorSpace = T.SRGBColorSpace;
+    city.material.map = map;
+    city.material.needsUpdate = true;
+    cityFallback.visible = false;
+    city.visible = true;
+    needsRender = true;
+  });
   for (let i = 0; i < 62; i++) {
     const x = (random() - .5) * 114;
     const z = -23 - random() * 73;
     const h = 3 + random() * 18;
-    box(scene, skyline, x, -12 + h / 2, z, 1.5 + random() * 3.1, h, 2.8);
+    box(cityFallback, skyline, x, -12 + h / 2, z, 1.5 + random() * 3.1, h, 2.8);
   }
   for (let x = -8.25; x < 8.4; x += 2.75) {
     box(scene, metal, x, 1.8, -14.85, .075, 3.6, .14);
@@ -207,22 +268,76 @@ export function createOfficeScene(surface: HTMLDivElement, markers: HTMLButtonEl
     group.rotation.y = zone.angle;
     scene.add(group);
     if (zone.id === 'contact') {
-      const portrait = new T.MeshBasicMaterial({ color: '#63758e' });
-      new T.TextureLoader().load(assetUrl('/images/office-dmitry.webp'), map => {
-        if (disposed) { map.dispose(); return; }
-        map.colorSpace = T.SRGBColorSpace;
-        portrait.color.set('#ffffff');
-        portrait.map = map;
-        portrait.needsUpdate = true;
-        needsRender = true;
+      personGroup = group;
+      const personStill = new T.MeshBasicMaterial({ transparent: true, depthWrite: false, alphaTest: .14 });
+      const motionMaterial = new T.ShaderMaterial({
+        uniforms: { frame: { value: null as T.VideoTexture | null } },
+        transparent: true, depthWrite: false,
+        vertexShader: `varying vec2 tex; void main(){tex=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+        fragmentShader: `varying vec2 tex;
+          uniform sampler2D frame;
+          void main(){
+            float a = smoothstep(.08,.94,texture2D(frame,vec2(.5+tex.x*.5,tex.y)).r);
+            if(a<.05) discard;
+            gl_FragColor=vec4(texture2D(frame,vec2(tex.x*.5,tex.y)).rgb,a);
+          }`,
       });
-      const display = new T.Mesh(new T.PlaneGeometry(1.09, 1.86), portrait);
-      display.position.set(0, -.54, .047);
+      const display = new T.Mesh(new T.PlaneGeometry(.96, 1.35), [personStill, motionMaterial]);
+      display.geometry.clearGroups();
+      display.geometry.addGroup(0, 6, 0);
+      display.position.y = -.34;
+      display.renderOrder = 21;
       group.add(display);
       pickables.push({ id: zone.id, mesh: display });
-      box(group, metal, 0, -.54, 0, 1.16, 1.93, .081);
-      box(group, silver, 0, .432, .042, 1.14, .013, .01);
-      box(group, metal, 0, -1.55, 0, 1.43, .12, .43);
+
+      new T.TextureLoader().load(assetUrl('/images/office-person.webp'), map => {
+        if (disposed) { map.dispose(); return; }
+        map.colorSpace = T.SRGBColorSpace;
+        personStill.map = map;
+        personStill.needsUpdate = true;
+        needsRender = true;
+      });
+
+      const video = document.createElement('video');
+      personVideo = video;
+      video.muted = true;
+      video.playsInline = true;
+      video.loop = true;
+      video.preload = 'none';
+      video.src = assetUrl('/videos/office-person.mp4');
+      const motionSync = () => {
+        if (motion.matches || document.hidden) video.pause();
+        else video.play().catch(() => {});
+        display.geometry.groups[0].materialIndex = video.paused || video.readyState < 2 ? 0 : 1;
+        needsRender = true;
+      };
+      const tickVideo = () => {
+        display.geometry.groups[0].materialIndex = !video.paused && video.readyState >= 2 ? 1 : 0;
+        needsRender = true;
+      };
+      motionMaterial.uniforms.frame.value = new T.VideoTexture(video);
+      video.addEventListener('playing', tickVideo);
+      video.addEventListener('pause', tickVideo);
+      video.addEventListener('loadeddata', tickVideo);
+      motion.addEventListener('change', motionSync);
+      document.addEventListener('visibilitychange', motionSync);
+      avatarCleanup = () => {
+        motion.removeEventListener('change', motionSync);
+        document.removeEventListener('visibilitychange', motionSync);
+        video.removeEventListener('playing', tickVideo);
+        video.removeEventListener('pause', tickVideo);
+        video.removeEventListener('loadeddata', tickVideo);
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        motionMaterial.uniforms.frame.value?.dispose();
+      };
+      motionSync();
+      // The footage is a medium shot. A slim reception counter hides the
+      // lower edge naturally as visitors approach from around the room.
+      box(scene, wood, -.85, .42, -3.32, 1.45, .84, .25);
+      box(scene, metal, -.85, .855, -3.32, 1.49, .04, .29);
+      box(scene, amber, -.85, .782, -3.18, 1.37, .012, .012);
       continue;
     }
     const w = zone.id === 'skills' ? 1.33 : 2.92;
@@ -270,7 +385,8 @@ export function createOfficeScene(surface: HTMLDivElement, markers: HTMLButtonEl
     width = Math.max(1, surface.clientWidth);
     height = Math.max(1, surface.clientHeight);
     camera.aspect = width / height;
-    camera.fov = width < height ? 74 : 62;
+    arrivalUniforms.viewport.value = camera.aspect;
+    camera.fov = width < height ? 60 : 62;
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.45, 1220 / Math.max(width, height)));
     renderer.setSize(width, height, false);
@@ -303,23 +419,38 @@ export function createOfficeScene(surface: HTMLDivElement, markers: HTMLButtonEl
       camera.position.y = 1.68 + (!motion.matches && (fb || lr) ? Math.sin(now * .011) * .018 : 0);
     }
     const view = `${camera.position.x}:${camera.position.y}:${camera.position.z}:${pitch}:${yaw}`;
-    if (!needsRender && view === lastView) return;
+    const clipFrame = personVideo && !personVideo.paused ? Math.floor(personVideo.currentTime * 15) : -1;
+    if (!needsRender && view === lastView && motionFrame === clipFrame) return;
+    motionFrame = clipFrame ?? -1;
     needsRender = false;
     lastView = view;
     camera.rotation.set(pitch, yaw, 0, 'YXZ');
+    const distanceFromDoor = Math.hypot(camera.position.x, camera.position.z + 1.35);
+    const turnFromDoor = Math.abs(Math.atan2(Math.sin(yaw), Math.cos(yaw)));
+    const photoWeight = 1 - T.MathUtils.smoothstep(distanceFromDoor + turnFromDoor * 3 + Math.abs(pitch + .06) * 2, .14, 1.45);
+    arrival.visible = Boolean(arrivalUniforms.picture.value) && photoWeight > .003;
+    arrivalUniforms.strength.value = photoWeight;
+    if (personGroup) {
+      personGroup.rotation.y = Math.atan2(camera.position.x - personGroup.position.x, camera.position.z - personGroup.position.z);
+      const person = personGroup.children[0] as T.Mesh;
+      personGroup.position.x = width < height ? T.MathUtils.lerp(-.85, -.2, photoWeight) : -.85;
+      person.position.y = T.MathUtils.lerp(-.34, -.63, photoWeight);
+      person.scale.setScalar(T.MathUtils.lerp(1, 1.83, photoWeight));
+      for (const material of person.material as T.Material[]) material.depthTest = photoWeight < .65;
+    }
     renderer.render(scene, camera);
     camera.getWorldDirection(forward);
     markers.forEach((element, index) => {
       point.fromArray(zones[index].position);
       if (zones[index].id === 'contact') {
-        point.x -= .87;
-        point.y -= .35;
+        point.x = (personGroup?.position.x ?? point.x) + (width < height ? .14 : -.31);
+        point.y -= .27;
       }
       const distance = point.distanceTo(camera.position);
       const front = relative.copy(point).sub(camera.position).dot(forward);
       point.project(camera);
       const onScreen = front > .65 && point.z < 1 && Math.abs(point.x) < .91 && Math.abs(point.y) < .84;
-      element.hidden = !onScreen;
+      element.hidden = !onScreen || (photoWeight > .7 && zones[index].id !== 'contact');
       if (onScreen) {
         element.style.left = `${(point.x + 1) * width / 2}px`;
         element.style.top = `${(1 - point.y) * height / 2}px`;
@@ -342,12 +473,29 @@ export function createOfficeScene(surface: HTMLDivElement, markers: HTMLButtonEl
     },
     key(code: string, down: boolean) { if (down) keys.add(code); else keys.delete(code); },
     look(x: number, y: number) {
-      if (!paused) { yaw = (yaw - x * .004) % (2 * Math.PI); pitch = clamp(pitch - y * .004, -1.05, 1.05); }
+      if (!paused) {
+        const sensitivity = matchMedia('(pointer:coarse)').matches ? .003 : .004;
+        yaw = (yaw - x * sensitivity) % (2 * Math.PI);
+        pitch = clamp(pitch - y * sensitivity, -.72, .46);
+      }
     },
     move(x: number, y: number) { sidestep = x; walking = -y; },
     stop,
     pause(value: boolean) { paused = value; stop(); },
+    resetView() {
+      stop();
+      camera.position.set(0, 1.68, -1.35);
+      yaw = 0;
+      pitch = -.06;
+    },
     visit(id: OfficeZone) {
+      if (id === 'contact') {
+        stop();
+        camera.position.set(0, 1.68, -1.35);
+        yaw = 0;
+        pitch = -.06;
+        return;
+      }
       const zone = zones.find(item => item.id === id)!;
       const [x, , z] = zone.position;
       const offsetX = id === 'skills' ? 2.2 : id === 'projects' ? -2.75 : id === 'career' ? 2.75 : 0;
@@ -358,6 +506,8 @@ export function createOfficeScene(surface: HTMLDivElement, markers: HTMLButtonEl
     },
     dispose() {
       disposed = true;
+      avatarCleanup();
+      arrivalUniforms.picture.value?.dispose();
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       const geometries = new Set<T.BufferGeometry>();

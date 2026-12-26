@@ -374,3 +374,48 @@
   background: #e9f2f9;
   box-shadow: var(--clear-shadow);
 }
+
+/* The office lighting continues below the opening film. Add the blue shade
+   between the photograph and the UI to keep every label readable. */
+.cinematic-portfolio::before {
+  background: linear-gradient(105deg,#0b1528e8,#142944af),
+    #18283e url('/images/office-interior.webp') center / cover no-repeat;
+  background-size:cover;
+}
+.portfolio-gallery {
+  --ink:#f3f8ff;
+  --secondary:#cbd9ea;
+  --clear-glass:linear-gradient(138deg,#d9ebff22,#4b6b9421 42%,#9fb5cf26);
+  --clear-shadow:inset 0 1px 1px #e9f6ff66,inset 0 -1px 2px #c6e8ff40,0 6px 18px -9px #0a162bba;
+  color:var(--ink);
+  background:linear-gradient(150deg,#1d2b3d31,#233b592e 65%,#0d162a60);
+}
+.portfolio-gallery :is(h2,h3,p,.role-copy>span,.stage-nav button,.field-label) {color:var(--ink);}
+.portfolio-gallery :is(.eyebrow,.role-copy small,.office-items small,.career-marker) {color:var(--secondary);}
+.portfolio-gallery .career-body {border-color:#a6c1df57;}
+.portfolio-gallery :is(.category-select select,.form-grid input,.form-grid select,.form-grid textarea) {
+  color:var(--ink);
+  background:#1b2b44a8;
+  color-scheme:dark;
+}
+.portfolio-gallery :is(.project-dialog,.tool-dialog) {
+  color:var(--ink);
+  background:linear-gradient(135deg,#203149f0,#15243cde);
+}
+.portfolio-gallery .project-dialog>.dialog-top {background:#22344fdd;}
+.portfolio-gallery :is(.form-unavailable,.case-note) {
+  color:var(--ink);
+  background:#647b9f4d;
+}
+#main .portfolio-gallery :is([aria-selected=true],[aria-pressed=true],[aria-current=step]) {outline-color:#a3d8f4;}
+.cinematic-portfolio>.workspace-footer {color:#dae8f8;}
+.cinematic-portfolio>.workspace-footer button {color:inherit;}
+.cinematic-portfolio:has(.workspace-nav a[aria-current]) header.workspace-header.glass {
+  color:#f3f8ff;
+  background:linear-gradient(120deg,#22364cb5,#15253c9c);
+}
+.cinematic-portfolio:has(.workspace-nav a[aria-current]) .workspace-nav a,
+.cinematic-portfolio:has(.workspace-nav a[aria-current]) .workspace-menu {color:inherit;}
+.cinematic-portfolio:has(.workspace-nav a[aria-current]) .workspace-nav.is-open {
+  background:linear-gradient(145deg,#26394edd,#14263be8);
+}

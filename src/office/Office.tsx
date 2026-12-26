@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { ArrowUpRight, DoorOpen, Mouse, Move, X } from 'lucide-react';
+import { ArrowUpRight, DoorOpen, Mouse, Move, RotateCcw, X } from 'lucide-react';
 import { createOfficeScene } from './officeScene';
 import { OfficeContent } from './OfficeContent';
 import { zones, type OfficeZone } from './zones';
@@ -26,7 +26,15 @@ export default function Office({ onClose }: { onClose: () => void }) {
     const previousOverflow = document.body.style.overflow;
     element.showModal();
     document.body.style.overflow = 'hidden';
+    const viewport = window.visualViewport;
+    function fitControls() {
+      const readingScale = Math.min(3, 1 / Math.max(.33, viewport?.scale ?? 1));
+      element.style.setProperty('--office-touch-unit', Math.max(1, readingScale) + 'px');
+    }
+    fitControls();
+    viewport?.addEventListener('resize', fitControls);
     return () => {
+      viewport?.removeEventListener('resize', fitControls);
       element.close();
       document.body.style.overflow = previousOverflow;
       previousFocus?.focus({ preventScroll: true });
@@ -130,8 +138,8 @@ export default function Office({ onClose }: { onClose: () => void }) {
     const length = Math.max(1, Math.hypot(x, y));
     x /= length;
     y /= length;
-    event.currentTarget.style.setProperty('--joystick-x', `${x * 22}px`);
-    event.currentTarget.style.setProperty('--joystick-y', `${y * 22}px`);
+    event.currentTarget.style.setProperty('--joystick-x', `${x * rect.width * .23}px`);
+    event.currentTarget.style.setProperty('--joystick-y', `${y * rect.height * .23}px`);
     controller.current?.move(x, y);
   }
   function stopPad(event: PointerEvent<HTMLButtonElement>) {
@@ -162,7 +170,13 @@ export default function Office({ onClose }: { onClose: () => void }) {
     </div>
     <div className="office-head">
       <span className="office-name">Дмитрий Козлов <small>Виртуальный офис</small></span>
-      <button className="office-exit" onClick={onClose} autoFocus><DoorOpen size={18} /><span>Выйти из офиса</span></button>
+      <div className="office-head-actions">
+        {!failed && <button className="office-exit office-reset" onClick={() => {
+          if (selected) closePanel();
+          controller.current?.resetView();
+        }}><RotateCcw size={17} /><span>К входу</span></button>}
+        <button className="office-exit" onClick={onClose} autoFocus><DoorOpen size={18} /><span>Выйти из офиса</span></button>
+      </div>
     </div>
     {failed && <p className="office-fallback" role="status">3D недоступно в этом браузере. Все материалы можно открыть через меню офиса.</p>}
     <div className="office-commands">

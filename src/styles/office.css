@@ -164,5 +164,46 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .office-panel {animation:office-panel-in .25s ease-out;}
-  @keyframes office-panel-in {from { opacity:0; transform:translateY(9px); }}
+  @keyframes office-panel-in {from { opacity:.9; transform:translateY(5px); }}
+}
+.office-head-actions { display:flex;align-items:center;gap:6px; }
+@media (pointer:coarse) {
+  /* Samsung's desktop-site mode can scale the layout below one CSS pixel per
+     displayed pixel. Keep these controls comfortable at that zoom too. */
+  .office-dialog { --u:var(--office-touch-unit,1px); }
+  .office-head,.office-commands { inset-inline:calc(var(--u) * 10); }
+  .office-head { top:max(calc(var(--u) * 10),env(safe-area-inset-top)); }
+  .office-head-actions { gap:calc(var(--u) * 5); }
+  .office-name,.office-exit { border-radius:calc(var(--u) * 14);padding:calc(var(--u) * 7) calc(var(--u) * 9); }
+  .office-name { font-size:calc(var(--u) * 13); }
+  .office-name small { font-size:calc(var(--u) * 10);margin-top:calc(var(--u) * 3); }
+  .office-exit { min-height:calc(var(--u) * 44);font-size:calc(var(--u) * 11);gap:calc(var(--u) * 4); }
+  .office-exit svg,.office-pin svg { width:calc(var(--u) * 15);height:calc(var(--u) * 15); }
+  .office-commands { bottom:max(calc(var(--u) * 10),env(safe-area-inset-bottom));gap:calc(var(--u) * 7); }
+  .office-route { width:min(100%,calc(var(--u) * 495)); justify-content:space-between; padding:calc(var(--u) * 3); gap:0; }
+  .office-route button { min-height:calc(var(--u) * 44);font-size:calc(var(--u) * 11);padding-inline:calc(var(--u) * 6); }
+  .office-touch-help { font-size:calc(var(--u) * 12); }
+  .office-joystick { width:calc(var(--u) * 108);height:calc(var(--u) * 108);bottom:calc(var(--u) * 91);left:calc(var(--u) * 5); }
+  .office-joystick span { width:calc(var(--u) * 47);height:calc(var(--u) * 47); }
+  .office-joystick svg { width:calc(var(--u) * 23);height:calc(var(--u) * 23); }
+  .office-pin { padding:calc(var(--u) * 9);font-size:calc(var(--u) * 13); min-height:calc(var(--u) * 44); }
+  .office-panel {
+    inset:auto calc(var(--u) * 10) max(calc(var(--u) * 68),calc(env(safe-area-inset-bottom) + var(--u) * 60));
+    width:auto;max-height:min(67%,calc(100% - var(--u) * 136));
+    border-radius:calc(var(--u) * 20);
+  }
+  .office-panel > header { padding:calc(var(--u) * 8) calc(var(--u) * 15); }
+  .office-panel > header button {width:calc(var(--u) * 44);height:calc(var(--u) * 44);}
+  .office-panel h2 { font-size:calc(var(--u) * 23); }
+  .office-items,.office-contact {padding:calc(var(--u) * 12);gap:calc(var(--u) * 7);}
+  .office-items summary,.office-contact :is(a,button),.office-section-link {font-size:calc(var(--u) * 14);min-height:calc(var(--u) * 44);}
+  .office-items small,.office-items details > :is(p,ul) {font-size:calc(var(--u) * 13);}
+}
+.cinematic-portfolio .office-dialog {
+  background-image:url('/images/office-interior.webp');
+}
+.office-panel {
+  background:linear-gradient(135deg,#38516e86,#142239c9 62%,#436a8b7c);
+  border-color:#cfeaffbc;
+  box-shadow:inset 0 1px 4px #f4fbffab,inset 0 -2px 6px #b7dcf45c,0 16px 38px #09152878;
 }
