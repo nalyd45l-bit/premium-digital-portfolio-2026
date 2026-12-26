@@ -356,3 +356,21 @@
   #about .growth-controls button {flex:1 1 88px;}
   #about .growth-layout>h2 {font-size:clamp(27px,7vw,34px);}
 }
+#main #intro .hero-actions .office-enter {
+  flex: 1;
+  white-space: nowrap;
+  min-height: 46px;
+  padding-inline: clamp(9px, 1.5vw, 22px);
+  border-radius: 100px;
+  color: #fff;
+  text-shadow: 0 1px 4px #081524;
+}
+.office-loading {
+  position: fixed;
+  z-index: 20;
+  inset: auto var(--gutter) 18px auto;
+  padding: 12px 20px;
+  border-radius: 18px;
+  background: #e9f2f9;
+  box-shadow: var(--clear-shadow);
+}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Hero } from './sections/Hero';
 import { AboutTasks } from './sections/AboutTasks';
@@ -12,12 +12,15 @@ import { useGlassReflections } from './lib/glassReflections';
 import { usePortfolioMotion } from './lib/portfolioMotion';
 import { useSectionTracking } from './lib/sectionTracking';
 
+const Office = lazy(() => import('./office/Office'));
+
 const sections = [
   ['career', 'Опыт работы'], ['skills', 'Навыки и технологии'], ['projects', 'Избранные проекты'],
   ['results', 'Результаты'], ['contact', 'Контакты'],
 ] as const;
 
 export default function App() {
+  const [office, setOffice] = useState(false);
   const [menu, setMenu] = useState(false);
   const [active, setActive] = useState('');
   const header = useRef<HTMLElement>(null);
@@ -71,7 +74,7 @@ export default function App() {
       </nav>
     </header>
     <main id="main" tabIndex={-1}>
-      <Hero />
+      <Hero openOffice={() => setOffice(true)} officeOpen={office} />
       <div className="portfolio-gallery">
         <AboutTasks />
         <Career />
@@ -87,5 +90,8 @@ export default function App() {
       <a href="#intro">Наверх ↑</a>
     </footer>
     <CookieConsent />
+    {office && <Suspense fallback={<div className="office-loading" role="status">Загружается офис…</div>}>
+      <Office onClose={() => setOffice(false)} />
+    </Suspense>}
   </div>;
 }
