@@ -3,3 +3,6 @@ dist/
 *.tsbuildinfo
 .env*
 .DS_Store
+
+private-admin/.private/
+private-admin/__pycache__/

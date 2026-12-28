@@ -3,5 +3,6 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins:[react()],
+  publicDir:'public/silver',
   base:'/premium-digital-portfolio-2026/',
 });

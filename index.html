@@ -1,16 +1,1540 @@
-<!doctype html><html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#3e4e5d"/><meta name="description" content="Дмитрий Козлов — сервис, аналитика и автоматизация. Четыре реальных проекта: ТС ПИОТ, Python-бот проверки ФН, LIFE PAY ERP и передача заявок."/><title>Дмитрий Козлов — профессиональное портфолио 2026</title><script>
-const portfolioBase = '%BASE_URL%';
-if (portfolioBase.startsWith('/')) {
-  for (const [rel, path, as] of [
-    ['preload', 'assets/fonts/manrope-cyrillic.woff2', 'font'],
-    ['icon', 'favicon.svg', '']
-  ]) {
-    const link = document.createElement('link');
-    link.rel = rel;
-    link.href = portfolioBase + path;
-    if (as) link.as = as;
-    if (as === 'font') link.crossOrigin = 'anonymous';
-    document.head.append(link);
-  }
+<!doctype html>
+<html lang="ru">
+<head>
+<script>if(location.hostname==='nalyd45l-bit.github.io'&&location.pathname.replace(/\/+$/,'')==='/premium-digital-portfolio-2026'){location.replace('/premium-digital-portfolio-2026/docs/'+location.search+location.hash)}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b3bcc9">
+<title>Дмитрий Козлов — PREMIUM DIGITAL PORTFOLIO 2026</title>
+<style>
+@font-face{font-family:Manrope;src:url("assets/manrope.woff2") format("woff2");font-weight:200 800;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --ink:#131a25;          /* графитовый основной текст */
+  --ink-soft:#44546a;
+  --line:#ffffff9e;
+  --accent:#1d4e86;
 }
-</script></head><body><div id="root"></div><script type="module">const root='/premium-digital-portfolio-2026';if(location.hostname==='nalyd45l-bit.github.io'&&location.pathname.replace(/\/+$/,'')===root){location.replace(`${root}/docs/${location.search}${location.hash}`)}else if(location.hash || new URLSearchParams(location.search).get('view')==='office'){import('/src/main.tsx')}else{import('/src/laptop/start.tsx')}</script></body></html>
+*{box-sizing:border-box}
+html,body{height:100%;max-width:100%;overflow:hidden;overscroll-behavior:none}
+body{
+  margin:0;color:var(--ink);
+  font:500 16px/1.6 Manrope,"Segoe UI",system-ui,Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+  background:#b3bcc9;
+}
+button,a,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{text-decoration:none}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+:is(button,a,summary,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+
+/* ================= ФОН: серебро со складками + стеклянная волна ================= */
+#backdrop{position:fixed;inset:0;z-index:0;overflow:hidden}
+#backdrop .silver{
+  position:absolute;inset:-5%;
+  background:
+    linear-gradient(104deg,#8f99aa 0%,#ccd4df 9%,#a4aebd 17%,#e2e7ee 26%,#9ea8b8 34%,
+      #d9dfe7 44%,#aab4c3 53%,#eef2f6 62%,#9ca6b6 71%,#d2d9e2 80%,#a7b1c0 89%,#c9d1db 100%);
+}
+#backdrop .folds{
+  position:absolute;inset:-5%;mix-blend-mode:soft-light;opacity:.85;
+  background:
+    repeating-linear-gradient(101deg,#ffffff00 0 14px,#ffffffcc 16px,#ffffff00 26px,#2b364a55 40px,#ffffff00 56px),
+    repeating-linear-gradient(97deg,#00000012 0 60px,#ffffff22 90px,#00000012 130px);
+  filter:blur(.4px);
+}
+#backdrop .sheen{
+  position:absolute;inset:-10%;
+  background:
+    radial-gradient(60% 45% at 22% 12%,#ffffffb0,#ffffff00 70%),
+    radial-gradient(45% 40% at 86% 78%,#ffffff85,#ffffff00 70%),
+    radial-gradient(70% 60% at 50% 110%,#5d6a7f55,#00000000 70%);
+}
+#backdrop svg{position:absolute;inset:0;width:100%;height:100%}
+#bgImage{position:fixed;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+#bgImage.ready{opacity:1}
+
+/* ================= Верхняя навигация ================= */
+#topbar{
+  position:fixed;top:max(14px,env(safe-area-inset-top));left:3%;right:3%;z-index:20;
+  display:flex;gap:10px;flex-wrap:wrap;
+}
+#topbar button{padding:11px 22px;font-weight:800;font-size:14px;letter-spacing:-.01em}
+#topbar .spacer{margin-left:auto}
+
+/* ================= Жидкое прозрачное стекло ================= */
+.glass{
+  position:relative;isolation:isolate;border-radius:999px;
+  border:1px solid var(--line);
+  background:linear-gradient(142deg,#ffffff5e,#ffffff12 38%,#ffffff0a 62%,#ffffff44);
+  box-shadow:
+    inset 0 1.5px 1px #ffffffe8,
+    inset 0 -1.5px 3px #35465f33,
+    inset 0 0 22px #ffffff1a,
+    0 6px 18px #2b3c5420;
+  backdrop-filter:blur(4px) saturate(1.25);
+  -webkit-backdrop-filter:blur(4px) saturate(1.25);
+  transition:background-color .25s,box-shadow .25s,transform .18s;
+}
+.glass::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(118deg,#fff0 34%,#ffffff6b 48%,#fff0 60%);
+  background-size:250% 100%;background-position:150% 0;
+  transition:background-position 1s cubic-bezier(.2,.8,.2,1);
+}
+.glass:hover::after,.glass:focus-visible::after{background-position:-50% 0}
+.glass:hover{background-color:#ffffff22}
+.glass:active{transform:translateY(1px) scale(.995)}
+.glass[disabled],.glass.off{opacity:.55;cursor:not-allowed}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  .glass{background:linear-gradient(142deg,#ffffffb0,#ffffff80)}
+}
+
+/* ================= Главный экран ================= */
+#hero{position:relative;z-index:5;height:100svh;overflow:hidden}
+#hero h1{
+  position:absolute;left:2%;right:2%;top:11%;z-index:1;
+  font-size:clamp(34px,10.4vw,178px);line-height:.98;font-weight:800;letter-spacing:-.07em;
+  white-space:nowrap;text-align:center;
+
+  color:#2b3647;
+  text-shadow:0 1px 0 #ffffffcc,0 14px 34px #4a566b33;
+}
+.positioning{
+  position:absolute;left:3.5%;top:31%;z-index:3;width:min(32%,420px);
+  font-size:clamp(13px,1.25vw,20px);line-height:1.5;letter-spacing:-.02em;color:var(--ink);
+  text-shadow:0 1px 0 #ffffff9c;
+}
+#person{
+  position:absolute;bottom:0;left:33%;z-index:2;height:95%;width:46%;
+  object-fit:contain;object-position:bottom;pointer-events:none;
+  filter:drop-shadow(0 16px 22px #2a35492e);
+  transform:translate(var(--px,0),var(--py,0));transition:transform .4s ease-out;
+}
+#personNote{
+  position:absolute;left:50%;bottom:6%;z-index:3;transform:translateX(-50%);
+  display:none;padding:8px 14px;border-radius:12px;font-size:12px;
+  background:#ffffff8c;border:1px dashed #5c6a8099;color:#3b4858;
+}
+#personNote.on{display:block}
+#scrollHint{position:absolute;left:50%;bottom:3%;z-index:4;transform:translateX(-50%);
+  font-size:12px;color:#3b4858;opacity:.85;animation:breathe 2.6s ease-in-out infinite}
+
+/* ================= НОУТБУК ================= */
+#workspace{
+  position:fixed;inset:78px 3% 4%;z-index:10;overflow:clip;
+  display:grid;place-items:center;perspective:1700px;
+  visibility:hidden;opacity:0;pointer-events:none;
+  transition:opacity .55s,visibility .55s;
+}
+.device{
+  position:relative;width:min(1180px,100%);height:100%;
+  display:flex;flex-direction:column;
+  transform-style:preserve-3d;
+  transform:translate(22vw,24vh) scale(.1) rotateY(-78deg) rotateX(14deg);
+  transition:transform 1.15s cubic-bezier(.2,.86,.24,1);
+}
+#lid{
+  flex:1;min-height:0;display:flex;flex-direction:column;
+  padding:13px 13px 22px;border-radius:22px 22px 8px 8px;
+  transform-origin:50% 100%;transform:rotateX(-82deg);
+  transition:transform 1.05s cubic-bezier(.25,.9,.25,1) .25s;
+  background:
+    linear-gradient(126deg,#5e6673 0 .6%,#fdfeff 1.4%,#606c7e 2.6%,#c3cdd8 50%,#e9eef4 82%,#3b4a5d 100%),
+    linear-gradient(126deg,#5e6673,#c3cdd8 50%,#39424f);
+  box-shadow:0 28px 50px #2534494d,inset 0 1px 2px #fff,inset 0 -2px 3px #37425240;
+}
+#lid::before{ /* камера */
+  content:"";position:absolute;top:5px;left:50%;width:7px;height:7px;transform:translateX(-50%);
+  border-radius:50%;background:radial-gradient(circle at 35% 35%,#58708a,#101821);
+}
+#display{
+  flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;
+  border:4px solid #141b26;border-radius:12px;
+  background:linear-gradient(135deg,#f6f9fcd6,#dde4ecc4 55%,#eef3f8cf);
+  backdrop-filter:blur(7px) saturate(1.15);-webkit-backdrop-filter:blur(7px) saturate(1.15);
+  box-shadow:inset 0 0 0 1px #ffffff8a,inset 0 18px 40px #ffffff3d,0 0 0 1px #0c121b;
+}
+#deck{
+  position:relative;height:26px;flex:0 0 auto;
+  background:linear-gradient(#fbfdff,#9aa7b7 42%,#d3dbe5 62%,#45505f);
+  clip-path:polygon(2.4% 0,97.6% 0,100% 100%,0 100%);
+  border-radius:0 0 12px 12px;
+  box-shadow:0 20px 34px #2735484d;
+}
+#deck::after{content:"";position:absolute;left:43%;top:0;width:14%;height:5px;border-radius:0 0 7px 7px;background:#566378}
+#shadow{position:absolute;left:6%;right:6%;top:100%;height:34px;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 0,#2a35494d,#2a354900 72%);filter:blur(5px)}
+
+/* --- строка состояния --- */
+.screenbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:12px;
+  padding:8px 14px;background:#172231;color:#dbe6f2;font-size:12.5px;letter-spacing:.01em;
+}
+.screenbar .title{margin-right:auto;font-weight:700}
+.screenbar .dots{color:#d6b97a;letter-spacing:4px}
+.screenbar button{padding:6px 11px;border:1px solid #b9d1e455;border-radius:8px;font-size:12.5px}
+.screenbar button:hover{background:#ffffff1f}
+
+/* --- вкладки --- */
+#tabs{
+  flex:0 0 auto;display:flex;gap:3px;padding:8px 10px 0;overflow-x:auto;
+  background:linear-gradient(#aab4c355,#aab4c322);
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{
+  min-width:max-content;padding:11px 15px;font-size:13.5px;font-weight:700;white-space:nowrap;
+  border:1px solid #eef5ff6e;border-bottom:0;border-radius:11px 11px 0 0;
+  background:linear-gradient(#ffffff3d,#ffffff0f);color:#2b3747;
+  transition:background .2s,color .2s;
+}
+#tabs button:hover{background:#ffffff5c}
+#tabs button[aria-selected=true]{
+  background:linear-gradient(#ffffffe8,#f4f7facc);color:#11243b;
+  box-shadow:inset 0 2px 0 #fff,0 -2px 6px #33445514;
+  position:relative;z-index:1;
+}
+#tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:#f4f7fa}
+
+/* --- содержимое --- */
+#content{
+  flex:1;min-height:0;padding:clamp(20px,2.6vw,38px);overflow:auto;overscroll-behavior:contain;
+  background:linear-gradient(130deg,#f5f8fc38,#dce7f024);
+  font-size:17px;scrollbar-width:thin;
+}
+#content::-webkit-scrollbar{width:9px}
+#content::-webkit-scrollbar-thumb{background:#8c99aa66;border-radius:9px}
+#content h2{margin:0 0 14px;font-size:clamp(25px,2.9vw,40px);line-height:1.1;letter-spacing:-.045em}
+#content h3{margin:20px 0 8px;font-size:20px;line-height:1.25;letter-spacing:-.02em}
+#content p{max-width:70ch;margin:9px 0 16px}
+#content ul{margin:8px 0 16px;padding-left:22px}
+#content li{margin:4px 0}
+.eyebrow{margin:0 0 9px!important;color:#39506b;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.14em}
+.muted{color:var(--ink-soft);font-size:14.5px}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:11px 17px;margin:5px 7px 5px 0;font-weight:700;font-size:15px;border-radius:999px}
+.card{
+  padding:19px;border-radius:18px;text-align:left;
+  border:1px solid #ffffffa8;
+  background:linear-gradient(146deg,#ffffff6e,#ffffff1a 60%,#ffffff38);
+  box-shadow:inset 0 1px 1px #fff,0 6px 14px #33445514;
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* проекты */
+.project{display:flex;flex-direction:column;width:100%;transition:transform .25s,box-shadow .25s}
+.project:hover{transform:translateY(-4px);box-shadow:0 14px 26px #3344551f}
+.project img{width:100%;height:168px;margin-bottom:13px;object-fit:cover;object-position:top center;
+  background:#eef3f6;border-radius:12px}
+.project strong{font-size:19px;line-height:1.22;letter-spacing:-.02em}
+.project span{margin-top:7px;color:var(--ink-soft);font-size:14px;line-height:1.45}
+.detail-image{width:100%;max-height:320px;margin:16px 0;object-fit:contain;
+  background:#eaf0f4;border-radius:14px;cursor:zoom-in;border:1px solid #ffffffb3}
+.detailnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid #ffffffb3}
+
+/* достижения */
+.metric strong{display:block;font-size:clamp(32px,4.4vw,54px);line-height:1.05;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.metric b{display:block;margin-top:4px;font-size:15px}
+.metric p{margin:8px 0 0;font-size:14.5px;color:var(--ink-soft)}
+.qual{display:flex;gap:12px;align-items:flex-start}
+.qual svg{flex:0 0 auto;width:26px;height:26px;color:var(--accent)}
+.qual b{font-size:15.5px}
+.qual p{margin:4px 0 0;font-size:14.5px;color:var(--ink-soft)}
+
+/* опыт */
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(#ffffffd6,#7c8899a6,#ffffffd6)}
+.timeline details{position:relative;margin:13px 0}
+.timeline details::before{content:"";position:absolute;left:-24px;top:22px;width:11px;height:11px;border-radius:50%;
+  background:#fff;border:2px solid var(--accent);box-shadow:0 0 0 3px #ffffff8c}
+.timeline summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.timeline summary::-webkit-details-marker{display:none}
+.timeline summary::after{content:"＋";margin-left:auto;font-size:17px;color:var(--ink-soft)}
+.timeline details[open] summary::after{content:"−"}
+.timeline strong{font-size:19px;letter-spacing:-.02em}
+.timeline .period{display:block;width:100%;color:var(--ink-soft);font-size:13px}
+.timeline .role{margin:6px 0 0;font-weight:700;font-size:15.5px}
+.parallel{padding:3px 10px;border-radius:999px;background:#ccd9e8;color:#1c3a5c;font-size:11px;font-weight:800;letter-spacing:.04em}
+
+/* инструменты */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;font-size:14px;border-radius:999px}
+.chips svg{width:18px;height:18px;flex:0 0 auto;color:#28496f}
+.toolhead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.toolhead svg{width:34px;height:34px;color:var(--accent)}
+
+/* контакты */
+.contact-list{display:flex;flex-wrap:wrap;gap:9px;margin:6px 0 14px}
+.notice{display:block;margin:10px 0;padding:10px 14px;border-radius:12px;font-size:13.5px;
+  background:#ffffff73;border:1px dashed #6a7890a6;color:#3a4759}
+
+/* зум */
+#zoom{width:min(1240px,95vw);max-height:92dvh;padding:14px;border:1px solid #ffffffd6;border-radius:20px;
+  background:#dfe6eecc;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 60px #16233a66}
+#zoom::backdrop{background:#0e1b2bc4;backdrop-filter:blur(5px)}
+#zoom img{width:100%;max-height:78dvh;object-fit:contain;border-radius:10px;background:#eef3f6}
+#zoom .zoomtop{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#zoom .zoomtop span{font-weight:700}
+#zoom button{margin-left:auto;padding:9px 15px}
+
+.skip{position:fixed;left:8px;top:-90px;z-index:60;padding:11px 14px;background:#fff;border-radius:10px;transition:top .2s}
+.skip:focus{top:10px}
+
+/* состояния перехода */
+body.working #workspace{visibility:visible;opacity:1;pointer-events:auto}
+body.working .device{transform:translate(0,0) scale(1) rotateY(0) rotateX(0)}
+body.working #lid{transform:rotateX(0)}
+body.working #hero{opacity:0;transform:translateY(-18px);pointer-events:none}
+#hero{transition:opacity .55s,transform .9s cubic-bezier(.3,.8,.3,1),filter .6s}
+
+@keyframes sway{from{rotate:-.9deg}to{rotate:.9deg}}
+@keyframes breathe{0%,100%{opacity:.5;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(4px)}}
+
+@media (min-width:1500px){#person{left:32%;width:44%}}
+
+/* ================= Смартфон ================= */
+@media (max-width:760px){
+  body{font-size:15px}
+  #topbar{left:10px;right:10px;gap:6px;top:max(10px,env(safe-area-inset-top))}
+  #topbar button{padding:8px 12px;font-size:11.5px}
+  #hero h1{top:13%;font-size:9.2vw;letter-spacing:-.06em}
+  .positioning{top:21.5%;left:5%;width:68%;font-size:12.5px}
+  #person{left:5%;width:86%;height:74%}
+  #scrollHint{display:none}
+  #workspace{inset:62px 6px max(10px,env(safe-area-inset-bottom))}
+  .device{transform:translate(16vw,22vh) scale(.08) rotateY(-70deg)}
+  #lid{padding:6px 6px 12px;border-radius:14px}
+  #display{border-width:3px;border-radius:9px}
+  #deck{height:14px}
+  .screenbar{padding:7px 9px;font-size:11px}
+  .screenbar .dots{display:none}
+  #tabs{padding:6px 7px 0}
+  #tabs button{padding:10px 13px;font-size:12.5px}
+  #content{padding:18px 15px;font-size:16px}
+  #content h2{font-size:25px}
+  #content h3{font-size:18px}
+  .grid,.grid.three{grid-template-columns:1fr;gap:14px}
+  .card{padding:15px;border-radius:15px}
+  .project{display:grid;grid-template-columns:104px 1fr;gap:2px 13px;align-items:center}
+  .project img{grid-row:span 2;height:84px;margin:0}
+  .project strong{align-self:end;font-size:15.5px}
+  .project span{font-size:13px;margin-top:4px}
+  .metric strong{font-size:34px}
+  .detail-image{max-height:220px}
+  .action{font-size:14px;padding:11px 15px}
+  .timeline{padding-left:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  #person{transform:none}
+
+}
+
+[hidden]{display:none!important}
+/* Contain the laptop viewport so long cases scroll inside its display. */
+.device{min-height:0;min-width:0;max-height:100%}
+#lid{flex:1 1 0;min-height:0}
+#display{flex:1 1 0;min-height:0}
+#content{flex:1 1 0;min-height:0}
+#backdrop .silver{inset:0;background:#aeb8c7 url("assets/background.webp") center/cover}
+#backdrop .folds,#backdrop svg{display:none}
+/* Clear optical glass over the approved silver background. */
+.glass{
+  border:1px solid #f7fcffb8;
+  background:
+    radial-gradient(ellipse at var(--light-x,30%) var(--light-y,0%),#ffffff73,transparent 58%),
+    linear-gradient(145deg,#ffffff36,#e1ebff05 44%,#ffffff20);
+  box-shadow:inset 0 2px 2px #fffffff0,inset 2px 0 3px #ffffff77,
+    inset 0 -2px 3px #33465e59,inset -2px 0 3px #9caec448,0 5px 13px #34455f26;
+  backdrop-filter:blur(2px) saturate(1.2);
+  -webkit-backdrop-filter:blur(2px) saturate(1.2);
+}
+.glass::after{background:linear-gradient(118deg,transparent 35%,#ffffff66 48%,transparent 61%);background-size:250% 100%}
+.card{background:linear-gradient(135deg,#ffffff42,#ffffff0c 55%,#d1e4ff16);border-color:#f8fcff9c;box-shadow:inset 0 1px 2px #ffffffd9,0 5px 14px #2c405b10;backdrop-filter:blur(2px)}
+#display{background:linear-gradient(125deg,#ecf2f7b3,#d6e0e9a1);backdrop-filter:blur(3px)}
+#tabs button[aria-selected=true]{background:linear-gradient(130deg,#ffffffb3,#e7f1f96b)}
+#tabs button[aria-selected=true]::after{background:#edf4f9b3}
+.technology-logo{display:inline-block;flex-shrink:0;object-fit:contain;vertical-align:middle}
+.company-logo{width:42px;height:30px;object-fit:contain;align-self:center;flex-shrink:0}
+@media(max-width:760px){#hero h1{font-size:8.9vw}.company-logo{width:32px;height:24px}.timeline strong{font-size:17px}}
+
+
+/* Clear drop glass. Reflections concentrate at edges instead of coating the surface. */
+.glass{
+ border:1px solid #e8f4ff99;
+ background:radial-gradient(ellipse at var(--light-x,28%) 0%,#ffffff3d,transparent 58%),linear-gradient(145deg,#ffffff1a,#ffffff03 52%,#c2d7ee12);
+ backdrop-filter:blur(.5px) saturate(1.08);
+ -webkit-backdrop-filter:blur(.5px) saturate(1.08);
+ box-shadow:inset 0 2px 2px #fffffff5,inset 2px 0 2px #ffffffbb,inset 0 -2px 3px #344c6573,inset -2px 0 3px #91aac26b,0 5px 13px #34455f26;
+}
+.glass::after{inset:2px;border-radius:inherit;background:linear-gradient(118deg,transparent 36%,#ffffff66 49%,transparent 61%);background-size:250% 100%}
+.glass:hover{background-color:#ffffff12}
+.card{background:linear-gradient(140deg,#ffffff24,#ffffff05 54%,#d1e4ff12);backdrop-filter:blur(.5px);-webkit-backdrop-filter:blur(.5px)}
+#display{background:linear-gradient(125deg,#ecf2f787,#d6e0e97a);backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px)}
+#content{background:linear-gradient(130deg,#f5f8fc24,#dce7f015)}
+#badgeRig{
+ --badge-width:clamp(232px,21.5vw,318px);
+ position:absolute;right:2.6%;top:35%;width:var(--badge-width);z-index:4;
+ transform-origin:50% calc(var(--badge-width) * -1.08);
+ will-change:transform;
+}
+.badge-hardware{
+ position:absolute;pointer-events:none;z-index:3;max-width:none;
+ width:227%;height:auto;left:-63.5%;top:calc(var(--badge-width) * -1.864);
+ clip-path:inset(0 0 52.3% 0);
+ filter:drop-shadow(1px 3px 2px #26384a2b);
+}
+#identity.badge-shell{
+ position:relative;inset:auto;display:block;width:100%;max-width:none;
+ min-height:0;aspect-ratio:.69;padding:49px 23px 23px;text-align:left;
+ border-radius:17px;border:1px solid #f4fcffc7;isolation:isolate;
+ background:linear-gradient(138deg,#ffffff10,transparent 46%,#d9e8ff08);
+ backdrop-filter:blur(.25px) saturate(1.04);-webkit-backdrop-filter:blur(.25px) saturate(1.04);
+ box-shadow:inset 0 2px 2px #fff,inset 3px 0 3px #ffffffcc,inset -3px 0 4px #56758e70,inset 0 -3px 4px #f4fcff,0 12px 25px #34445a2b;
+ animation:none;transform:none;transition:box-shadow .3s;
+}
+#identity.badge-shell::before{
+ content:"";position:absolute;inset:5px;border-radius:12px;pointer-events:none;
+ border:1px solid #f9fdffb8;
+ background:linear-gradient(102deg,#ffffff42,transparent 6%,transparent 94%,#ffffff4d);
+ box-shadow:inset 1px 0 2px #394f654d,inset -1px 0 2px #ffffffd6;
+}
+#identity.badge-shell::after{
+ content:"";position:absolute;inset:10px 8px 8px;border-radius:8px;pointer-events:none;
+ border:1px solid #ffffff59;background:linear-gradient(122deg,#ffffff14,transparent 30%,transparent 88%,#ffffff18);
+}
+#identity.badge-shell:hover{box-shadow:inset 0 2px 3px #fff,inset 3px 0 3px white,inset -3px 0 4px #56758e80,inset 0 -3px 5px #f4fcff,0 17px 30px #34445a36}
+.badge-copy{position:relative;z-index:1;display:block}
+.badge-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:6px}
+#identity .badge-heading b{display:block;font-size:clamp(23px,2.1vw,31px);line-height:.98;letter-spacing:-.05em;color:#0b1520}
+.badge-heading>span{font-size:12px;font-weight:800;padding-bottom:3px}
+#identity small{display:block;border-top:1px solid #4d5e7077;padding-top:7px;margin:9px 0 0;font-size:clamp(8px,.65vw,10px);font-weight:800;letter-spacing:.015em}
+#identity img{display:block;width:48%;height:clamp(112px,10.5vw,150px);margin:19px auto 17px;object-fit:cover;object-position:center 22%;border-radius:5px;box-shadow:none}
+#identity .badge-line{display:flex;justify-content:space-between;gap:7px;border-top:1px dotted #4c5c6e8c;padding:5px 0 2px;font-size:clamp(7px,.62vw,10px);font-weight:700;line-height:1.2;letter-spacing:-.02em;color:#1a293a}
+.badge-rivet{position:absolute;top:15px;width:18px;height:18px;border-radius:50%;border:2px solid #e7f2f8;box-shadow:inset 0 1px 2px #364d6380,0 1px 2px #ffffffd6;background:#ffffff03;z-index:1}
+.badge-rivet.first{left:18px}.badge-rivet.second{right:18px}
+.badge-slot{position:absolute;top:15px;left:36%;width:28%;height:17px;border:2px solid #e8f2f9;border-radius:9px;box-shadow:inset 0 1px 2px #49627c8c,0 1px 1px #fff;z-index:1}
+@media(max-width:760px){
+ #badgeRig{--badge-width:clamp(100px,28vw,175px);right:2%;top:31%}
+ #identity.badge-shell{border-radius:10px;padding:22px 10px 11px}
+ #identity.badge-shell::before{inset:3px;border-radius:7px}
+ #identity.badge-shell::after{inset:6px 5px 5px;border-radius:5px}
+ #identity .badge-heading b{font-size:clamp(11px,3.1vw,18px)}
+ .badge-heading>span{font-size:6px;padding-bottom:0}
+ #identity small{font-size:clamp(4px,1.3vw,7px);padding-top:4px;margin-top:5px}
+ #identity img{width:49%;height:clamp(50px,16vw,85px);margin:10px auto}
+ #identity .badge-line{font-size:clamp(4px,1.25vw,6px);padding:3px 0 1px;gap:3px}
+ .badge-rivet{top:7px;width:8px;height:8px;border-width:1px}
+ .badge-rivet.first{left:10px}.badge-rivet.second{right:10px}
+ .badge-slot{top:7px;height:8px;border-width:1px}
+}
+@media(prefers-reduced-motion:reduce){#badgeRig{will-change:auto}}
+
+
+/* Fit the complete laptop, including its lid, keyboard, base and shadow. */
+#workspace{
+ inset:88px clamp(18px,4vw,82px) max(42px,5vh);
+ grid-template-rows:minmax(0,1fr);
+ overflow:visible;
+}
+.device{width:min(1220px,100%);height:100%;max-height:min(790px,100%)}
+#lid{padding:15px 16px 21px;border-radius:22px 22px 7px 7px;position:relative}
+#deck{
+ height:79px;flex-shrink:0;position:relative;overflow:hidden;
+ clip-path:polygon(2% 0,98% 0,100% 96%,99% 100%,1% 100%,0 96%);
+ background:linear-gradient(180deg,#c7d2df,#eaf1f8 8%,#bcc8d6 63%,#e6edf5 85%,#738296 94%,#d1dce8 96%,#3e4e63);
+ box-shadow:inset 0 1px 2px white;
+}
+#deck::after{top:auto;bottom:2px;left:43%;width:14%;height:4px;background:#516176;border-radius:2px 2px 6px 6px}
+.keyboard{position:absolute;left:12%;right:12%;top:7px;display:grid;grid-template-columns:repeat(14,1fr);grid-template-rows:repeat(3,8px);gap:3px;padding:3px 5px;background:#77879a33;border-radius:4px;box-shadow:inset 0 1px 2px #4e5e6f55}
+.keyboard span{background:linear-gradient(#2b3747,#182536);border-radius:2px;box-shadow:0 1px 0 #f3f8ff66}
+.trackpad{position:absolute;top:48px;left:42%;width:16%;height:18px;border:1px solid #72859c77;border-radius:3px;background:linear-gradient(#c2cfdc,#d1dce6);box-shadow:inset 0 1px 1px #eff7ff99}
+#shadow{top:calc(100% - 1px);height:30px}
+#content{padding:clamp(20px,2.4vw,34px);font-size:16px}
+#content h2{font-size:clamp(25px,2.8vw,40px)}
+.project img{height:clamp(128px,16vh,185px);object-fit:contain;background:#eaf1f45c}
+#tabs{padding-top:9px;gap:4px}
+#tabs button{flex:1;padding:12px 13px;font-size:13px;text-align:center}
+#scrollHint{width:90%;text-align:center;white-space:normal;font-size:11px}
+/* Clear glass with a restrained red reflection. */
+:root{--accent:#9a273e}
+.glass{
+ border-color:#ffe4eab3;
+ background:radial-gradient(ellipse at var(--light-x,28%) 0%,#ffffff3b,transparent 58%),linear-gradient(145deg,#fff1f512,#ffffff02 52%,#e83b5b0d);
+ backdrop-filter:blur(.25px) saturate(1.05);-webkit-backdrop-filter:blur(.25px) saturate(1.05);
+ box-shadow:inset 0 2px 2px #fffffff5,inset 2px 0 2px #fff3f6b3,inset 0 -2px 3px #8d33484d,inset -2px 0 3px #dca2b240,0 5px 13px #34455f21;
+}
+.glass::after{background:linear-gradient(118deg,transparent 36%,#ffffff70 47%,#ffb9c84d 51%,transparent 61%);background-size:250% 100%}
+.glass:hover{background-color:#ffb5c016}
+.card{background:linear-gradient(138deg,#ffffff22,#ffffff03 58%,#ed6f8509);border-color:#fff1f5a1;box-shadow:inset 0 1px 2px #fff9,0 5px 14px #2c405b10}
+#tabs button[aria-selected=true]{background:linear-gradient(125deg,#fff4f5b0,#f6edf164);box-shadow:inset 0 2px 0 #b3485a,0 -2px 6px #33445510;color:#5a2632}
+#tabs button[aria-selected=true]::after{background:#f5eef1b3}
+#content::-webkit-scrollbar-thumb{background:#9e596c66}
+#identity.badge-shell{border-color:#fff1f7cc;background:linear-gradient(138deg,#ffffff0d,transparent 52%,#f4809910);box-shadow:inset 0 2px 2px #fff,inset 3px 0 3px #fff3f5cc,inset -3px 0 4px #a7526859,inset 0 -3px 4px #fff7fa,0 12px 25px #34445a24}
+@media(max-width:760px){
+ #workspace{inset:66px 10px max(34px,env(safe-area-inset-bottom))}
+ #lid{padding:7px 7px 12px;border-radius:15px 15px 5px 5px}
+ #deck{height:32px}.keyboard{top:3px;left:11%;right:11%;grid-template-rows:repeat(3,3px);gap:1px;padding:2px 3px}.trackpad{top:19px;height:7px}
+ #tabs button{flex:0 0 auto;padding:10px 12px;font-size:12px}
+ #content{padding:18px 14px;font-size:16px}
+ .project img{height:84px}.device{max-height:100%}
+}
+@media(min-width:761px) and (max-height:700px){
+ #workspace{inset:76px 5vw 32px}
+ #deck{height:56px}.keyboard{grid-template-rows:repeat(3,5px);gap:2px}.trackpad{top:33px;height:13px}
+ #tabs button{padding-top:9px;padding-bottom:9px}
+ .project img{height:105px}#content{padding:20px}
+}
+
+
+@media(min-width:761px){
+ .project{padding:15px}
+ .project img{height:clamp(72px,10vh,110px);margin-bottom:10px}
+ .project strong{font-size:17px}
+ .project span{font-size:13px;line-height:1.4;margin-top:5px}
+}
+@media(min-width:761px) and (max-height:820px){
+ #workspace{inset:76px 5vw 38px}
+ #deck{height:56px}.keyboard{grid-template-rows:repeat(3,5px);gap:2px}.trackpad{top:33px;height:13px}
+ #content{padding:20px}#content h2{font-size:30px}
+ #tabs button{padding:9px 11px;font-size:12px}
+ .grid{gap:14px}.project{padding:12px}
+ .project img{height:72px;margin-bottom:8px}.project strong{font-size:16px}
+ .project span{font-size:12px;line-height:1.4;margin-top:5px}
+}
+
+
+/* Notebook proportions and case presentation. */
+body.working .device{transform:translate(0,0) scale(.985) rotateX(1deg)}
+#lid{padding:12px 12px 18px;border-radius:20px 20px 5px 5px;box-shadow:0 12px 25px #34445a33,inset 0 1px 2px #fff}
+#deck{height:74px;background:linear-gradient(180deg,#8e9dad,#dce5ee 7%,#bfccd9 58%,#e0e9f2 85%,#7d8da1 95%,#dce7f1 97%,#3e4e63)}
+.keyboard{left:15%;right:15%;top:6px;grid-template-rows:repeat(5,4px);gap:2px}
+.keyboard span{border-radius:1px;background:linear-gradient(#2c3846,#182637)}
+.trackpad{top:43px;left:40%;width:20%;height:20px}
+.case-heading{max-width:76ch;margin-bottom:22px}
+.case-heading>p:last-child{font-size:17px;color:var(--ink-soft)}
+.case-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start;margin-bottom:22px}
+.case-visual{margin:0;padding:16px;min-width:0}
+.case-visual .detail-image{margin:0 0 12px;height:auto;max-height:340px;object-fit:contain;background:#edf3f7b3}
+.case-visual figcaption{font-size:11px;color:var(--ink-soft);line-height:1.5}
+.case-technologies{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.case-technologies span{border:1px solid #fff9;border-radius:999px;padding:4px 9px;font-size:11px;background:#ffffff20}
+#content .case-summary h3{margin-top:0}
+.case-summary{padding:22px}
+.case-result{border-top:1px solid #fff9;padding-top:16px;margin-top:20px}
+.case-description{margin:12px 0 20px}
+#content .case-description h3:first-child{margin-top:0}
+.contributions{margin-bottom:26px}
+.work-heading{display:flex;gap:12px;align-items:center}
+#content .work-heading h3{margin:0;font-size:19px}
+.work-result summary{cursor:pointer;font-size:13px;font-weight:700}
+.analytics-choice{position:fixed;right:18px;bottom:18px;z-index:60;width:min(410px,calc(100vw - 36px));padding:20px;border-radius:18px;background:#e8eef5f2;box-shadow:0 12px 38px #24364e4d;border:1px solid #fff;backdrop-filter:blur(8px)}
+.analytics-choice h2{font-size:18px}.analytics-choice p{font-size:13px;margin:9px 0 12px}.analytics-choice button{padding:8px 13px;font-size:13px}
+@media(max-width:760px){
+ #lid{padding:7px 7px 12px}
+ #deck{height:35px}.keyboard{grid-template-rows:repeat(5,2px);gap:1px;top:3px;left:14%;right:14%}.trackpad{top:23px;height:7px}
+ .case-layout{grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+ .case-summary{padding:16px}.case-visual .detail-image{max-height:260px}
+ .case-heading{margin-bottom:16px}.case-heading>p:last-child{font-size:15px}
+}
+@media(min-width:761px) and (max-height:820px){#deck{height:56px}.keyboard{grid-template-rows:repeat(5,3px);gap:2px}.trackpad{top:37px;height:12px}}
+
+
+/* Photographic front-view notebook, matched to the supplied original hardware. */
+#workspace{inset:82px 2.5% max(30px,3.8vh);overflow:visible}
+.device{display:block;position:relative;width:min(100%,calc((100svh - 138px)*1.637),1340px);height:auto;max-height:none;aspect-ratio:1213/741}
+.notebook-photo{position:absolute;z-index:0;pointer-events:none;max-width:none;width:126.793%;height:137.922%;left:-13.52%;top:-26.18%;object-fit:fill;clip-path:inset(18.98% 10.46% 8.51% 10.66%)}
+#lid{position:absolute;inset:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none;transform:none}
+#lid::before{display:none}
+#display{position:absolute;left:10.72%;right:10.72%;top:5%;bottom:10.25%;border:0;border-radius:3px;box-shadow:none;background:linear-gradient(125deg,#d9e3edeb,#eef4f7dd);backdrop-filter:blur(.3px)}
+#deck,#shadow{display:none}
+body.working .device{transform:translate(0,0) scale(1) rotateX(0)}
+.screenbar{padding:7px 12px;font-size:11px}
+#tabs{padding:6px 6px 0;gap:3px}
+#tabs button{padding:10px 8px;font-size:12px}
+#content{padding:24px}
+#content h2{font-size:clamp(25px,2.4vw,36px)}
+#person{transform:translate(var(--px,0),var(--py,0)) scale(var(--portrait-scale,1));transform-origin:50% 70%;animation:portrait-breathe 9s ease-in-out infinite}
+body.working #person{animation-play-state:paused}
+@keyframes portrait-breathe{0%,100%{scale:1}50%{scale:1.009}}
+#photoZoom{position:absolute;left:3.5%;bottom:9%;z-index:4;display:flex;align-items:center;padding:3px 5px;gap:3px}
+#photoZoom button{width:34px;height:34px;font-size:21px;line-height:1;border-radius:50%}
+#photoZoom button:disabled{opacity:.3;cursor:default}
+#photoZoom output{font-size:11px;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.badge-open-hint{display:block;margin-top:8px;font-size:10px;font-weight:800;text-align:right;color:#253f5a}
+#identity:focus-visible{outline:3px solid #244e78;outline-offset:6px}
+#identity.badge-shell:hover .badge-open-hint{text-decoration:underline;text-underline-offset:3px}
+.profile-overview{display:grid;grid-template-columns:180px 1fr;gap:26px;align-items:start;margin-bottom:26px}
+.profile-avatar{padding:0;text-align:left;border-radius:14px;overflow:hidden;border:1px solid #ffffff99;box-shadow:0 10px 24px #26384b20}
+.profile-avatar img{height:225px;width:180px;object-fit:cover;object-position:center 25%}
+.profile-avatar>span{display:block;padding:8px;font-size:11px;background:#ffffff30;text-align:center}
+.profile-current{display:grid;gap:10px;margin:17px 0}
+.profile-current>div{border-left:2px solid #8da1b7;padding-left:12px}
+.profile-current span,.profile-current small{display:block;line-height:1.4;margin-top:4px}
+.profile-current span{font-size:13px}.profile-current small{font-size:11px;color:var(--ink-soft)}
+.profile-directions{margin-bottom:20px}
+/* Clear glass with a sharp optical edge and a restrained silver reflection. */
+.glass{border:1px solid #e8f4ffc7;background:radial-gradient(ellipse at var(--light-x,30%) -10%,#ffffff66,transparent 58%),linear-gradient(145deg,#ffffff17,#ffffff02 50%,#b4cee619);backdrop-filter:blur(.2px) saturate(1.08);-webkit-backdrop-filter:blur(.2px) saturate(1.08);box-shadow:inset 0 2px 2px #fff,inset 2px 0 3px #ffffffc9,inset 0 -2px 3px #3a566e8c,inset -2px 0 3px #b6d4e294,0 6px 14px #253c5426}
+.glass::after{inset:2px;border:1px solid #ffffff2e;background:linear-gradient(120deg,transparent 34%,#ffffff8c 48%,transparent 62%);background-size:250% 100%}
+.glass:hover{background-color:#ffffff12;box-shadow:inset 0 2px 3px #fff,inset 2px 0 3px #fff,inset 0 -2px 3px #4965809c,0 8px 18px #253c5433}
+#identity.badge-shell{background:linear-gradient(138deg,#ffffff08,transparent 53%,#c9e7f414);border-color:#f1fcffd9}
+:root{--accent:#274e76}
+#tabs button[aria-selected=true]{color:#173853;box-shadow:inset 0 2px 0 #87b2c9;background:linear-gradient(125deg,#f9fdffb8,#e7f1f96b)}
+@media(min-width:761px) and (max-height:820px){#workspace{inset:76px 2% 28px}.device{width:min(100%,calc((100svh - 122px)*1.637));height:auto}#content{padding:19px}#tabs button{padding:8px 7px;font-size:11px}.project img{height:66px}}
+@media(max-width:760px){
+ #workspace{inset:65px 10px max(26px,env(safe-area-inset-bottom))}
+ .device{width:100%;height:100%;max-height:100%;aspect-ratio:auto;display:flex;flex-direction:column}
+ .notebook-photo{display:none}
+ #lid{position:relative;inset:auto;flex:1;min-height:0;padding:7px 7px 12px;background:linear-gradient(120deg,#596879,#eff7ff 1%,#8093a7 2%,#c8d6e5 98%,#3a4b60);border-radius:16px 16px 5px 5px;box-shadow:0 16px 28px #26384d40}
+ #display{position:relative;inset:auto;flex:1;min-height:0;border:3px solid #111b26;border-radius:9px}
+ #deck{display:block;height:16px;flex-shrink:0}.keyboard,.trackpad{display:none}
+ .screenbar{font-size:10px}.screenbar button{font-size:11px;padding:5px 8px}
+ #tabs button{padding:10px 11px;font-size:12px}#content{padding:18px 14px}
+ #photoZoom{left:5%;bottom:5%;padding:2px 4px}#photoZoom button{width:30px;height:30px;font-size:19px}#photoZoom output{font-size:10px;min-width:34px}
+ .badge-open-hint{font-size:6px;margin-top:5px}
+ .profile-overview{grid-template-columns:95px 1fr;gap:14px}
+ .profile-avatar img{width:95px;height:130px}.profile-avatar>span{font-size:8px;padding:5px}
+ .profile-current>div{padding-left:8px}.profile-current strong{font-size:13px}.profile-current span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#person{animation:none;scale:1}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержимому</a>
+
+<!-- ===== Серебристый фон со складками + стеклянная волна ===== -->
+<div id="backdrop" aria-hidden="true">
+  <div class="silver"></div>
+  <div class="folds"></div>
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="wave" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+        <stop offset=".45" stop-color="#eaf1f8" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity=".48"/>
+      </linearGradient>
+      <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset=".5" stop-color="#ffffff" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity=".9"/>
+      </linearGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <path d="M-40 640C260 470 440 790 720 640s420-430 760-300v600H-40z" fill="url(#wave)" filter="url(#soft)" opacity=".75"/>
+    <path d="M-40 620C250 450 450 770 730 620s410-420 750-290" fill="none" stroke="url(#edge)" stroke-width="3"/>
+    <path d="M-40 700C250 530 450 850 730 700s410-420 750-290" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M-40 300C300 200 520 420 820 300s380-240 660-150" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="2"/>
+  </svg>
+</div>
+<img id="bgImage" src="assets/background.webp" alt="" aria-hidden="true">
+
+<!-- ===== Верхняя навигация ===== -->
+<header id="topbar" aria-label="Главное меню">
+  <button class="glass" data-tab="profile">Профиль</button>
+  <button class="glass" data-tab="projects">Проекты</button>
+  <button class="glass" data-tab="results">Достижения</button>
+  <button class="glass spacer" data-tab="contacts">Контакты</button>
+</header>
+
+<!-- ===== Главный экран ===== -->
+<section id="hero" aria-label="Главный экран портфолио">
+  <h1>ДМИТРИЙ КОЗЛОВ</h1>
+  <p class="positioning">Логистика • Аналитика • Автоматизация<br>Разработка цифровых решений</p>
+  <img id="person" src="assets/person.webp" alt="Дмитрий Козлов в чёрном деловом костюме и белой рубашке с ноутбуком" fetchpriority="high">
+  <p id="personNote">Фигура не подключена — положите файл <b>assets/person.webp</b></p>
+
+  <div id="badgeRig">
+    <img class="badge-hardware" src="assets/badge-hardware.webp" alt="" aria-hidden="true">
+    <button id="identity" class="badge-shell" data-tab="profile" aria-label="Дмитрий Козлов — открыть профиль">
+      <span class="badge-rivet first" aria-hidden="true"></span>
+      <span class="badge-rivet second" aria-hidden="true"></span>
+      <span class="badge-slot" aria-hidden="true"></span>
+      <span class="badge-copy">
+        <span class="badge-heading"><b>ДМИТРИЙ<br>КОЗЛОВ</b><span>2026</span></span>
+        <small>ЛОГИСТИКА / АНАЛИТИКА</small>
+        <img src="assets/portrait.jpg" alt="Фотография Дмитрия Козлова">
+        <span class="badge-line"><span>ГОРОД</span><span>УЛЬЯНОВСК</span></span>
+        <span class="badge-line"><span>ПРОФИЛЬ</span><span>АВТОМАТИЗАЦИЯ</span></span>
+        <span class="badge-line"><span>TG</span><span>@Kozlovcki</span></span>
+        <span class="badge-line badge-email"><span>EMAIL</span><span>diman232161@gmail.com</span></span><span class="badge-open-hint">Открыть профиль ↗</span>
+      </span>
+    </button>
+  </div>
+
+  <div id="photoZoom" class="glass" role="group" aria-label="Масштаб фотографии"><button data-photo-zoom="-1" aria-label="Уменьшить фотографию">−</button><output id="photoZoomValue" aria-live="polite">100%</output><button data-photo-zoom="1" aria-label="Увеличить фотографию">+</button></div>
+  <div id="scrollHint">Ноутбук откроется автоматически · или прокрутите вниз ↓</div>
+</section>
+
+<!-- ===== Ноутбук ===== -->
+<main id="workspace" inert aria-label="Интерактивный ноутбук с портфолио">
+  <div class="device"><img class="notebook-photo" src="assets/notebook.webp" alt="Серебристый ноутбук с интерактивным экраном" aria-hidden="true">
+    <div id="lid">
+      <div id="display">
+        <div class="screenbar">
+          <span class="dots" aria-hidden="true">● ● ●</span>
+          <span class="title">Дмитрий Козлов · Портфолио</span>
+          <button id="home">← В студию</button>
+        </div>
+        <nav id="tabs" role="tablist" aria-label="Разделы портфолио"></nav>
+        <section id="content" role="tabpanel" tabindex="0"></section>
+      </div>
+    </div>
+    <div id="deck" aria-hidden="true"><div class="keyboard"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="trackpad"></span></div>
+    <div id="shadow" aria-hidden="true"></div>
+  </div>
+</main>
+
+<dialog id="zoom" aria-label="Увеличенное изображение проекта">
+  <div class="zoomtop">
+    <span id="zoomTitle"></span>
+    <button class="glass" id="closeZoom">Закрыть ✕</button>
+  </div>
+  <img id="zoomImage" alt="">
+</dialog>
+
+<script type="module">
+"use strict";
+const $ = id => document.getElementById(id);
+const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ============================================================
+   НАСТРОЙКИ ВЛАДЕЛЬЦА
+   Подтверждённые контактные данные владельца.
+   ============================================================ */
+const CONTACT = {"phone": "+79962200501", "email": "diman232161@gmail.com", "telegram": "https://t.me/Kozlovcki"};
+
+/* ===== Локальные материалы ===== */
+const ASSETS = {resume:"assets/resume.pdf"};
+
+/* ===== Данные (редактируются здесь) ===== */
+const tabs = {
+  profile:"Обо мне", projects:"Проекты", results:"Достижения",
+  career:"Опыт", skills:"Инструменты", contacts:"Контакты", resume:"Резюме"
+};
+
+const projects = [
+  {
+    "name": "Аналитика ТС ПИОТ",
+    "image": "piot-original.webp",
+    "intro": "Веб-панель объединяет рабочие и финансовые показатели внедрения ТС ПИОТ.",
+    "purpose": "Веб-панель объединяет рабочие и финансовые показатели внедрения ТС ПИОТ.",
+    "task": "Рабочие и финансовые показатели нужно собирать и сопоставлять в одном месте, чтобы контролировать внедрение и замечать расхождения.",
+    "solution": "Самостоятельно предложил идею и реализовал аналитическую веб-платформу: от структуры данных и скриптов до интерфейса.",
+    "features": [
+      "Сбор и структурирование данных",
+      "Автоматизированная обработка и расчёты",
+      "Визуализация рабочих и финансовых показателей",
+      "Интерфейс для компьютера и телефона"
+    ],
+    "tech": "Google Таблицы · Обработка данных · Веб-интерфейс",
+    "result": "Самостоятельный аналитический инструмент: рабочие и финансовые показатели доступны в одном интерфейсе. Инструмент используется в работе руководителей.",
+    "note": "Значения внутри скриншота — данные интерфейса, а не оценка личного эффекта.",
+    "url": "https://nalyd45l-bit.github.io/piot-analytics/",
+    "linkLabel": "Открыть аналитику · вход с паролем"
+  },
+  {
+    "name": "Python-бот проверки ФН",
+    "image": "fn-bot-original.webp",
+    "intro": "Бот проверяет до 2 000 фискальных накопителей за сессию и сохраняет результаты в Excel и Google Таблицах.",
+    "purpose": "Бот проверяет до 2 000 фискальных накопителей за сессию и сохраняет результаты в Excel и Google Таблицах.",
+    "task": "Каждый фискальный накопитель приходилось вручную проверять на сайте ФНС по одному серийному номеру.",
+    "solution": "Создал Python-бота для массовой проверки ФН и подготовки результатов для дальнейшей работы.",
+    "features": [
+      "Массовая обработка серийных номеров",
+      "Автоматическая проверка статусов через ФНС",
+      "Запись результатов в Google Таблицу",
+      "Формирование Excel-файла"
+    ],
+    "tech": "Python · ФНС · Excel · Google Таблицы",
+    "result": "Повторяющиеся ручные проверки объединены в автоматизированный процесс. Результат можно сразу использовать в таблице или файле.",
+    "note": "Публичная демонстрация бота не предоставлена. Показан сохранённый материал проекта.",
+    "url": "",
+    "linkLabel": "Открыть приложение"
+  },
+  {
+    "name": "LIFE PAY ERP",
+    "image": "erp-portal-original.webp",
+    "intro": "Партнёры проверяют остатки оборудования, ищут серийные номера и отслеживают отгрузки.",
+    "purpose": "Партнёры проверяют остатки оборудования, ищут серийные номера и отслеживают отгрузки.",
+    "task": "Сведения об оборудовании и отправлениях приходится собирать из отдельных запросов. Партнёрам нужен самостоятельный доступ к данным.",
+    "solution": "Развитие цифрового инструмента учёта оборудования и проработка сценариев работы сервисных партнёров.",
+    "features": [
+      "Просмотр остатков ФН и ККТ",
+      "Архив отгрузок и поиск по серийным номерам",
+      "Excel-выгрузка и трек-номера",
+      "Уведомления об отгрузках"
+    ],
+    "tech": "Google Таблицы · Apps Script · Уведомления · Веб-портал",
+    "result": "Единый интерфейс для проверки остатков, поиска оборудования и просмотра отгрузок.",
+    "note": "Логистика, возвраты и перемещения продолжают прорабатываться. Прежняя демонстрация недоступна; сохранены оригинальные материалы.",
+    "url": "",
+    "linkLabel": "Открыть приложение"
+  },
+  {
+    "name": "Автоматизация передачи заявок",
+    "image": "partner-intake-original.webp",
+    "intro": "Веб-форма передаёт заявки сервисным партнёрам и сохраняет данные в общем реестре.",
+    "purpose": "Веб-форма передаёт заявки сервисным партнёрам и сохраняет данные в общем реестре.",
+    "task": "Когда по клиенту ещё нет задачи в ЕСП, необходимо передать сервисному партнёру полную и структурированную заявку.",
+    "solution": "Работа над цифровым сценарием передачи заявок: веб-форма, обработка данных и единый реестр.",
+    "features": [
+      "Данные клиента и оборудования",
+      "Обработка заявки скриптом",
+      "Автоматическая запись в Google Таблицу",
+      "Контроль приоритетов и статусов"
+    ],
+    "tech": "Веб-форма · Скрипты · Google Таблицы",
+    "result": "Данные клиента и оборудования передаются в структурированном виде без повторного ручного ввода.",
+    "note": "",
+    "url": "https://life-pay-piot.tiiny.site/",
+    "linkLabel": "Открыть веб-форму"
+  }
+];
+
+const career = [
+  {
+    "company": "СДЭК",
+    "period": "Февраль 2019 — январь 2020",
+    "role": "Менеджер по логистике",
+    "parallel": false,
+    "duties": [
+      "Работа с крупными компаниями",
+      "Заключение договоров и переговоры",
+      "Контроль и отслеживание грузов"
+    ],
+    "result": "Сопровождение клиентов и контроль движения грузов.",
+    "logo": "assets/icons/companies/cdek.svg"
+  },
+  {
+    "company": "Индивидуальное предпринимательство",
+    "period": "Апрель 2020 — январь 2022",
+    "role": "Руководитель отдела логистики",
+    "parallel": false,
+    "duties": [
+      "Управление логистикой и разработка маршрутов",
+      "Контроль работы водителей",
+      "Договоры и отчётность",
+      "Разработка мер по сокращению транспортных издержек"
+    ],
+    "result": "Организация логистических процессов и мер по сокращению транспортных издержек.",
+    "logo": ""
+  },
+  {
+    "company": "АБ ИнБев Эфес",
+    "period": "Февраль — июнь 2023",
+    "role": "Транспортный координатор",
+    "parallel": false,
+    "duties": [
+      "Распределение рейсов и формирование графика погрузки",
+      "Отслеживание транспорта",
+      "Учёт транспортировок в SAP ERP",
+      "Анализ транспортировок и предложения по улучшению процессов"
+    ],
+    "result": "Координация перевозок и оперативных транспортных процессов.",
+    "logo": "assets/icons/companies/abinbev-efes.png"
+  },
+  {
+    "company": "Wildberries",
+    "period": "Сентябрь 2023 — ноябрь 2024",
+    "role": "Логист",
+    "parallel": false,
+    "duties": [
+      "Транспортная и складская логистика",
+      "Excel, Google Sheets и отчётность",
+      "Анализ маршрутов и работа с перевозчиками",
+      "Контроль доставки и оптимизация цепочек поставок"
+    ],
+    "result": "Организация доставки, распределение перевозок и анализ складских данных.",
+    "logo": "assets/icons/companies/wildberries.ico"
+  },
+  {
+    "company": "ООО ТД Армада-Авто",
+    "period": "Январь 2025 — настоящее время",
+    "role": "Логист-аналитик",
+    "parallel": true,
+    "duties": [
+      "Аналитика запасов и оборачиваемости",
+      "1С:Альфа-Авто и 1С:Бухгалтерия",
+      "План-фактный анализ, контроль KPI и отчётность",
+      "Контроль рапортов и дистрибьюторских компенсаций"
+    ],
+    "result": "Получение 100% плановых дистрибьюторских компенсаций. Повышение точности управленческой отчётности и улучшение контроля оборачиваемости.",
+    "logo": ""
+  },
+  {
+    "company": "LIFE PAY",
+    "period": "Август 2025 — настоящее время",
+    "role": "Менеджер по работе с сервисными партнёрами",
+    "parallel": true,
+    "duties": [
+      "Учёт ККТ, ФН и SIM-карт, сверка реестров",
+      "Мониторинг оборудования и региональных складов",
+      "ERP, WMS/TMS и электронный документооборот",
+      "Python, Google Apps Script и веб-панели",
+      "Аналитика и прогнозирование расхода оборудования"
+    ],
+    "result": "Мониторинг 90+ региональных складов, до 2 000 проверок ФН за сессию и прогноз расхода оборудования на 30 дней. Разработка ERP-веб-панели и автоматизация обработки данных.",
+    "logo": "assets/icons/lifepay-logo.svg"
+  }
+];
+
+const results = {
+  "LIFE PAY":{
+    metrics:[
+      {value:90,  suffix:"+",     label:"региональных складов",   note:"Мониторинг остатков ККТ и ФН для контроля наличия оборудования и поставок."},
+      {value:2000,prefix:"До ",   label:"проверок ФН за сессию",  note:"Массовая обработка серийных номеров с результатами в Google Таблицах и Excel."},
+      {value:30,  suffix:" дней", label:"горизонт прогноза",      note:"Прогноз расхода оборудования на 30 дней для планирования отправок и перераспределения остатков."}
+    ],
+    qualitative:[
+      {icon:"panel", title:"Разработка ERP-веб-панели", note:"Остатки, серийные номера и сведения об отгрузках собраны в едином интерфейсе."},
+      {icon:"gear",  title:"Автоматизация обработки данных", note:"Автоматизация обработки данных с помощью Python и Google Apps Script."}
+    ]},
+  "Армада-Авто":{
+    metrics:[
+      {value:100, suffix:"%", label:"плановых дистрибьюторских компенсаций", note:"Получение 100% плановых дистрибьюторских компенсаций благодаря контролю рапортов и сроков подачи."}
+    ],
+    qualitative:[
+      {icon:"clock", title:"Контроль сроков подачи рапортов", note:"Контроль сроков подготовки и подачи рапортов."},
+      {icon:"check", title:"Повышение точности управленческой отчётности", note:"Повышение точности управленческой отчётности для принятия решений."},
+      {icon:"box",   title:"Улучшение контроля оборачиваемости запасов", note:"Улучшение контроля оборачиваемости складских запасов."}
+    ]}
+};
+
+/* Инструменты: индивидуальные описания применения, без процентов владения */
+const TOOLS = {
+  "Excel":{"kind": "sheet", "note": "Обрабатываю большие массивы данных, использую сложные формулы, ВПР/XLOOKUP, сводные таблицы и диаграммы. Готовлю план-фактную и еженедельную управленческую отчётность.", "image": "assets/icons/technologies/microsoftexcel.svg"},
+  "Google Sheets":{"kind": "sheet", "note": "Собираю и сверяю реестры, использую ARRAYFORMULA и скрипты обработки. Результаты проверки ФН и данные заявок передаются в Google Таблицы.", "image": "assets/icons/technologies/googlesheets.svg"},
+  "Сводные таблицы":{"kind": "grid", "note": "Систематизирую данные и готовлю сводную отчётность в Excel. Сводные таблицы указаны в резюме среди инструментов работы с данными."},
+  "Аналитические панели":{"kind": "panel", "note": "Разработал аналитическую платформу ТС ПИОТ и ERP-веб-панель мониторинга оборудования. Объединяю данные и визуализацию в рабочем интерфейсе."},
+  "План-фактный анализ":{"kind": "chart", "note": "Контролирую выполнение KPI, сопоставляю плановые и фактические показатели, выявляю расхождения и готовлю отчётность для руководства."},
+  "Прогнозирование":{"kind": "chart", "note": "Рассчитываю 30-дневный прогноз расхода и дефицита оборудования для планирования отправок и перераспределения остатков между складами."},
+
+  "Python":{"kind": "code", "note": "Создал бота массовой проверки ФН через источники ФНС: до 2 000 проверок за сессию, запись результатов в Google Sheets и Excel. В резюме указаны aiohttp, gspread и pandas.", "image": "assets/icons/technologies/python.svg"},
+  "VBA":{"kind": "code", "note": "Excel-макросы включены в мой набор инструментов. VBA входит в мой набор инструментов для работы с Excel.", "image": "assets/icons/technologies/microsoftexcel.svg"},
+  "HTML":{"kind": "markup", "note": "HTML указан в моём наборе веб-технологий. Среди проектов — аналитическая веб-платформа и форма передачи заявок.", "image": "assets/icons/technologies/html5.svg"},
+  "CSS":{"kind": "markup", "note": "CSS указан в моём наборе веб-технологий для оформления интерфейсов. Использую веб-интерфейсы для представления данных и рабочих сценариев.", "image": "assets/icons/technologies/css3.svg"},
+  "JavaScript":{"kind": "code", "note": "JavaScript указан в моём наборе технологий. В проектах используются веб-интерфейсы и скрипты обработки данных; JavaScript входит в набор веб-технологий.", "image": "assets/icons/technologies/javascript.svg"},
+  "Google Apps Script":{"kind": "script", "note": "Использую скрипты для обработки данных в Google Таблицах. Apps Script указан в резюме и технологическом описании LIFE PAY ERP.", "image": "assets/icons/technologies/googleappsscript.svg"},
+
+  "Python-боты":{"kind": "bot", "note": "Объединяю массовую проверку серийных номеров ФН в автоматизированный процесс с готовыми результатами в таблице и Excel-файле.", "image": "assets/icons/technologies/python.svg"},
+  "Telegram-боты":{"kind": "bot", "note": "Telegram-боты указаны в стеке разработки и автоматизации. ", "image": "assets/icons/technologies/telegram.svg"},
+  "Excel-макросы":{"kind": "gear", "note": "Работаю с макросами и скриптами для обработки данных и отчётности. ", "image": "assets/icons/technologies/microsoftexcel.svg"},
+  "API-интеграции":{"kind": "api", "note": "В наборе технологий указаны интеграции. В резюме перечислены aiohttp и gspread; использую инструменты сетевых запросов и работы с таблицами."},
+  "Отчётность":{"kind": "doc", "note": "Автоматизирую обработку данных и формирование отчётов. Бот ФН создаёт Excel-файл; в Армада-Авто работаю с еженедельной управленческой отчётностью."},
+  "Веб-панели":{"kind": "panel", "note": "Разрабатываю веб-интерфейсы для аналитики, мониторинга оборудования и работы сервисных партнёров."},
+
+  "Маршруты":{"kind": "route", "note": "Разработка оптимальных маршрутов, анализ перевозок и распределение рейсов. Контроль водителей, перевозчиков и доставки."},
+  "Запасы":{"kind": "box", "note": "Анализ оборачиваемости и остатков. В Армада-Авто — контроль сроков нахождения автомобилей в продаже и на хранении; в LIFE PAY — мониторинг оборудования."},
+  "Оборудование":{"kind": "device", "note": "Сверка реестров ККТ, фискальных накопителей и SIM-карт, выявление расхождений и проведение инвентаризаций."},
+  "Сервисные партнёры":{"kind": "people", "note": "Взаимодействие с сервисными партнёрами, планы отправок, контроль движения оборудования и отчётность."},
+
+  "SAP":{"kind": "db", "note": "Учитывал и отражал транспортировки готовой продукции в SAP ERP. SAP также указан в опыте работы Wildberries и в технологическом стеке.", "image": "assets/icons/technologies/sap.svg"},
+  "1С":{"kind": "db", "note": "Работаю в 1С:Альфа-Авто и 1С:Бухгалтерия: приход автомобилей, карточки и первичный учёт. В резюме также указаны 1С:Предприятие, УТ и ERP."},
+  "WMS":{"kind": "box", "note": "Использую сведения складских систем для сверки данных об оборудовании и поддержания актуальности реестров."},
+  "TMS":{"kind": "route", "note": "Работаю с транспортными системами и данными перевозок. TMS прямо указана в опыте транспортного координатора и стеке учёта и логистики."},
+  "ERP":{"kind": "db", "note": "Разработал ERP-веб-панель мониторинга и автоматизации логистики ККТ и ФН. В исходных материалах представлены остатки, архив отгрузок, поиск и выгрузки."},
+  "Streamlit":{"kind": "app", "note": "Streamlit указан в технологическом стеке разработки и автоматизации. ", "image": "assets/icons/technologies/streamlit.svg"},
+
+  "ChatGPT":{"kind": "ai", "note": "Применяю LLM для анализа данных, проектирования архитектуры программных решений и генерации скриптов.", "image": "assets/icons/technologies/openai.svg"},
+  "Gemini":{"kind": "ai", "note": "Использую мультимодальные LLM для автоматизации бизнес-процессов, анализа данных и разработки программных решений.", "image": "assets/icons/technologies/googlegemini.svg"},
+  "Claude":{"kind": "ai", "note": "Применяю LLM в задачах анализа, программирования и проектирования решений. ", "image": "assets/icons/technologies/claude.svg"},
+  "Google Veo":{"kind": "video", "note": "Google Veo входит в мой набор инструментов генерации видео."},
+  "Kling":{"kind": "video", "note": "Инструмент генерации видео в моём профессиональном наборе. "}
+};
+
+const skillGroups = [
+  ["Аналитика","Сверки реестров, анализ запасов, отчётность и планирование.",
+   ["Excel","Google Sheets","Сводные таблицы","Аналитические панели","План-фактный анализ","Прогнозирование"]],
+  ["Программирование","Скрипты обработки данных, боты и интерфейсы рабочих инструментов.",
+   ["Python","VBA","HTML","CSS","JavaScript","Google Apps Script"]],
+  ["Автоматизация","Автоматизация повторяющихся операций и передачи данных.",
+   ["Python-боты","Telegram-боты","Excel-макросы","API-интеграции","Отчётность","Веб-панели"]],
+  ["Логистика","Контроль перевозок, оборудования, запасов и взаимодействия с партнёрами.",
+   ["Маршруты","Запасы","Оборудование","Сервисные партнёры"]],
+  ["Бизнес-системы","Работа с учётом, данными перевозок и складских процессов.",
+   ["SAP","1С","WMS","TMS","ERP","Streamlit"]],
+  ["Искусственный интеллект","LLM для анализа и разработки. Генераторы изображений и видео входят в мой набор инструментов.",
+   ["ChatGPT","Gemini","Claude","Google Veo","Kling"]]
+];
+
+/* Иконки категорий. Логотипы инструментов подключаются из assets/icons. */
+const ICONS = {
+  sheet:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/>',
+  grid:'<rect x="3" y="3" width="8" height="8" rx="1.6"/><rect x="13" y="3" width="8" height="8" rx="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.6"/><rect x="13" y="13" width="8" height="8" rx="1.6"/>',
+  panel:'<rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M2.5 9h19M7 20h10"/>',
+  chart:'<path d="M4 20V11M10 20V5M16 20v-6M21.5 20H2.5"/>',
+  code:'<path d="M8.5 6L3 12l5.5 6M15.5 6L21 12l-5.5 6"/>',
+  markup:'<path d="M4 4h16v16H4z"/><path d="M8 10l-2 2 2 2M16 10l2 2-2 2M13 8.5l-2 7"/>',
+  script:'<path d="M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  bot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 13h.01M16 13h.01M9.5 16.5h5"/>',
+  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/>',
+  api:'<circle cx="6.5" cy="12" r="2.8"/><circle cx="17.5" cy="6.5" r="2.4"/><circle cx="17.5" cy="17.5" r="2.4"/><path d="M9 10.7l6-3M9 13.3l6 3"/>',
+  doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h7M10 17h5"/>',
+  route:'<circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M8.4 6H14a3.6 3.6 0 010 7.2h-4A3.6 3.6 0 006.4 18h9.2"/>',
+  box:'<path d="M12 3l8.5 4.3v9.4L12 21l-8.5-4.3V7.3z"/><path d="M3.5 7.3L12 11.6l8.5-4.3M12 11.6V21"/>',
+  device:'<rect x="4" y="3" width="11" height="18" rx="2"/><path d="M7 6.5h5M7 10h5"/><path d="M17 9h3v9h-3z"/>',
+  people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 010 5.6M17 14.4c2.3.7 4 2.9 4 5.6"/>',
+  db:'<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>',
+  app:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18M7 12.5h6M7 16h9"/>',
+  ai:'<path d="M12 3l2.1 5.2L19.5 10l-5.4 1.8L12 17l-2.1-5.2L4.5 10l5.4-1.8z"/><circle cx="18.5" cy="17.5" r="2"/>',
+  video:'<rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3v9l-6-3z"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  check:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/>'
+};
+const icon = (kind, size = 20) =>
+  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor"
+    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[kind] || ICONS.grid}</svg>`;
+
+/* ============================================================
+   Обработка отсутствующих файлов
+   ============================================================ */
+function placeholder(label, w = 960, h = 600){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6ecf2"/><stop offset="1" stop-color="#c3ccd8"/></linearGradient></defs>
+    <rect width="100%" height="100%" fill="url(#g)"/>
+    <rect x="14" y="14" width="${w-28}" height="${h-28}" rx="16" fill="none" stroke="#7c8a9c" stroke-width="2.5" stroke-dasharray="14 10"/>
+    <text x="50%" y="47%" text-anchor="middle" fill="#3c4a5c" font-family="Arial" font-size="${Math.round(w/22)}" font-weight="700">Материал не подключён</text>
+    <text x="50%" y="57%" text-anchor="middle" fill="#5d6c7e" font-family="Arial" font-size="${Math.round(w/36)}">${label}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+document.addEventListener("error", e => {
+  const el = e.target;
+  if (el.tagName !== "IMG" || el.dataset.failed) return;
+  el.dataset.failed = "1";
+  if (el.id === "bgImage") { el.remove(); return; }
+  if (el.id === "person") { $("personNote").classList.add("on"); el.style.visibility = "hidden"; return; }
+  el.src = placeholder(el.getAttribute("src") || "", 640, 420);
+}, true);
+$("bgImage").addEventListener("load", () => $("bgImage").classList.add("ready"));
+if ($("bgImage").complete && $("bgImage").naturalWidth) $("bgImage").classList.add("ready");
+
+/* ============================================================
+   Состояние
+   ============================================================ */
+let active = "projects";
+let selected = 0;
+let lastFocus = null;
+let zoomReturn = null;
+
+/* ============================================================
+   Рендер вкладок
+   ============================================================ */
+function renderTabs(current){
+  $("tabs").innerHTML = Object.entries(tabs).map(([key, title]) => `
+    <button id="tab-${key}" role="tab" data-tab="${key}" aria-controls="content"
+      aria-selected="${key === current}" tabindex="${key === current ? 0 : -1}">${title}</button>`).join("");
+  $("content").setAttribute("aria-labelledby", "tab-" + current);
+}
+
+function actionBtn(text, attrs = ""){ return `<button class="glass action" ${attrs}>${text}</button>`; }
+
+function viewProfile(){
+ return `<p class="eyebrow">Профессиональный профиль</p>
+ <div class="profile-overview">
+  <button class="profile-avatar" data-portrait aria-label="Увеличить фотографию Дмитрия"><img src="assets/portrait.jpg" alt="Дмитрий Козлов"><span>Увеличить фото ↗</span></button>
+  <div><h2>Дмитрий Козлов</h2><p>Логистика • Аналитика • Автоматизация • Разработка цифровых решений.</p><p class="muted">Ульяновск · Портфолио 2026</p>
+  <div class="profile-current">${career.filter(c=>c.parallel).map(c=>`<div><strong>${esc(c.company)}</strong><span>${esc(c.role)}</span><small>${esc(c.period)}</small></div>`).join("")}</div>
+  ${actionBtn("Связаться",'data-tab="contacts"')}${actionBtn("Скачать резюме",'data-tab="resume"')}
+  </div>
+ </div>
+ <div class="grid profile-directions"><section class="card"><h3>Соединяю опыт, данные и технологии</h3><p>Работаю с реестрами и отчётностью, контролирую оборудование и запасы, взаимодействую с сервисными партнёрами. Создаю инструменты для повторяющихся рабочих задач.</p></section><section class="card"><h3>Что могу сделать для команды</h3><ul><li>Сверки и аналитика складских запасов</li><li>План-фактный контроль и отчётность</li><li>Учёт оборудования и взаимодействие с партнёрами</li><li>Автоматизация на Python и Google Apps Script</li><li>Разработка веб-панелей и прогнозирование расхода оборудования</li></ul></section></div>
+ ${actionBtn("Мои проекты",'data-tab="projects"')}${actionBtn("Все места работы",'data-tab="career"')}${actionBtn("Результаты",'data-tab="results"')}${actionBtn("Инструменты",'data-tab="skills"')}`;
+}
+
+function viewProjects(){
+  return `
+    <p class="eyebrow">Четыре реальных кейса</p>
+    <h2>Мои проекты</h2>
+    <div class="grid">
+      ${projects.map((p, i) => `
+        <button class="card project" data-project="${i}">
+          <img src="assets/${esc(p.image)}" alt="${esc(p.name)} — оригинальный материал" loading="lazy">
+          <strong>${esc(p.name)}</strong>
+          <span>${esc(p.intro)}</span>
+        </button>`).join("")}
+    </div>`;
+}
+
+function viewDetail(i){
+  selected=(i+projects.length)%projects.length;
+  const p=projects[selected];
+  trackEvent("project_open",{project_id:["piot","fn","erp","intake"][selected]});
+  return `
+    ${actionBtn("← Все проекты",'data-tab="projects"')}
+    <header class="case-heading"><p class="eyebrow">Проект ${selected+1} / ${projects.length}</p><h2>${esc(p.name)}</h2><p>${esc(p.intro)}</p></header>
+    <div class="case-layout">
+      <figure class="case-visual card">
+        <img class="detail-image" src="assets/${esc(p.image)}" alt="${esc(p.name)} — оригинальный материал" data-zoom="${selected}" tabindex="0" role="button" aria-label="Увеличить скриншот проекта">
+        <figcaption>Оригинальный материал проекта · нажмите для увеличения</figcaption>
+        <div class="case-technologies">${p.tech.split(" · ").map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+      </figure>
+      <aside class="case-summary card"><p class="eyebrow">Мой вклад</p><h3>Решение рабочей задачи</h3><p>${esc(p.solution)}</p><div class="case-result"><h3>Результат</h3><p>${esc(p.result)}</p></div></aside>
+    </div>
+    <div class="grid case-description"><section class="card"><h3>Задача</h3><p>${esc(p.task)}</p><h3>Назначение</h3><p>${esc(p.purpose)}</p></section><section class="card"><h3>Функции</h3><ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></section></div>
+    ${p.note?`<p class="muted">${esc(p.note)}</p>`:""}
+    ${p.url?`<a class="glass action" href="${esc(p.url)}" target="_blank" rel="noreferrer">${esc(p.linkLabel)} ↗</a>`:""}
+    <div class="detailnav">${actionBtn("← Предыдущий проект",`data-project="${(selected+projects.length-1)%projects.length}"`)}${actionBtn("Все проекты",'data-tab="projects"')}${actionBtn("Следующий проект →",`data-project="${(selected+1)%projects.length}"`)}</div>`;
+}
+
+function viewResults(){
+  return `
+    <p class="eyebrow">Подтверждённые результаты</p>
+    <h2>Достижения</h2>
+    <div class="grid contributions">
+      ${career.slice(0,4).map(c=>`<article class="card work-result"><div class="work-heading">${c.logo?`<img class="company-logo" src="${esc(c.logo)}" alt="">`:""}<h3>${esc(c.company)}</h3></div><p class="muted">${esc(c.role)}</p><p>${esc(c.result)}</p><details><summary>Направления работы</summary><ul>${c.duties.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></details></article>`).join("")}
+    </div>
+    ${Object.entries(results).map(([company, data]) => `
+      <h3>${esc(company)}</h3>
+      <div class="grid">
+        ${data.metrics.map(m => `
+          <article class="card metric">
+            <strong data-count="${m.value}" data-prefix="${esc(m.prefix || "")}" data-suffix="${esc(m.suffix || "")}">
+              ${esc(m.prefix || "")}0${esc(m.suffix || "")}</strong>
+            <b>${esc(m.label)}</b>
+            <p>${esc(m.note)}</p>
+          </article>`).join("")}
+        ${data.qualitative.map(q => `
+          <article class="card qual">
+            ${icon(q.icon, 26)}
+            <div><b>${esc(q.title)}</b><p>${esc(q.note)}</p></div>
+          </article>`).join("")}
+      </div>`).join("")}
+    <p class="muted">Результаты указаны с принадлежностью к компании. Армада-Авто и LIFE PAY — параллельные направления работы.</p>`;
+}
+
+function viewCareer(){
+  return `
+    <p class="eyebrow">Профессиональный путь</p>
+    <h2>Опыт работы</h2>
+    <p class="muted">Армада-Авто и LIFE PAY — параллельные направления работы с 2025 года.</p>
+    <div class="timeline">
+      ${career.map(c => `
+        <details class="card">
+          <summary>
+            ${c.logo?`<img class="company-logo" src="${esc(c.logo)}" alt="">`:""}<strong>${esc(c.company)}</strong>
+            ${c.parallel ? '<span class="parallel">Параллельно</span>' : ""}
+            <span class="period">${esc(c.period)}</span>
+          </summary>
+          <p class="role">${esc(c.role)}</p>
+          <ul>${c.duties.map(d => `<li>${esc(d)}</li>`).join("")}</ul><p>${esc(c.result)}</p>
+        </details>`).join("")}
+    </div>`;
+}
+
+function toolIcon(name,size){
+  const tool=TOOLS[name]||{};
+  return tool.image
+    ? `<img class="technology-logo" src="${esc(tool.image)}" alt="" width="${size}" height="${size}">`
+    : icon(tool.kind||"grid",size);
+}
+function viewSkills(){
+  return `
+    <p class="eyebrow">Инструменты в работе</p>
+    <h2>Навыки и технологии</h2>
+    <div class="grid">
+      ${skillGroups.map(([title, description, tools]) => `
+        <section class="card">
+          <h3 style="margin-top:0">${esc(title)}</h3>
+          <p class="muted" style="margin-bottom:0">${esc(description)}</p>
+          <div class="chips">
+            ${tools.map(t => `<button class="glass" data-tool="${esc(t)}">${toolIcon(t,18)}${esc(t)}</button>`).join("")}
+          </div>
+        </section>`).join("")}
+    </div>
+    <p class="muted">Нажмите на инструмент — откроется описание его применения в моей работе.</p>`;
+}
+
+function viewTool(name){
+  const t = TOOLS[name];
+  if (!t) return viewSkills();
+  const group = skillGroups.find(g => g[2].includes(name));
+  return `
+    ${actionBtn("← Все инструменты", 'data-tab="skills"')}
+    <div class="toolhead">${toolIcon(name,34)}<h2 style="margin:0">${esc(name)}</h2></div>
+    ${group ? `<p class="eyebrow">${esc(group[0])}</p>` : ""}
+    <p>${esc(t.note)}</p>`;
+}
+
+function viewContacts(){
+  const phoneOk = Boolean(CONTACT.phone), mailOk = Boolean(CONTACT.email);
+  return `
+    <p class="eyebrow">Прямой диалог</p>
+    <h2>Обсудим сотрудничество</h2>
+    <p>Открыт к предложениям в логистике, аналитике и автоматизации.</p>
+    <div class="contact-list">
+      ${phoneOk
+        ? `<a class="glass action" href="tel:${esc(CONTACT.phone)}">${icon("device", 18)} Позвонить</a>`
+        : `<span class="glass action off">${icon("device", 18)} Телефон не заполнен</span>`}
+      ${mailOk
+        ? `<a class="glass action" href="mailto:${esc(CONTACT.email)}">${icon("doc", 18)} Написать email</a>`
+        : `<span class="glass action off">${icon("doc", 18)} Email не заполнен</span>`}
+      <a class="glass action" href="${esc(CONTACT.telegram)}" target="_blank" rel="noopener noreferrer">${icon("bot", 18)} Telegram ↗</a>
+    </div>
+    ${mailOk
+      ? actionBtn("Предложить работу", "data-offer")
+      : `<span class="glass action off">Предложить работу</span>`}
+    <p class="muted">Расскажите о компании, представьтесь и опишите задачу. Кнопка подготовит письмо в вашем почтовом приложении.</p>
+    ${actionBtn("Настройки аналитики", "data-privacy")}
+    ${(!phoneOk || !mailOk)
+      ? `<span class="notice">Телефон и email в переданном коде были скрыты маской. Впишите их в объект <b>CONTACT</b> в начале скрипта — кнопки включатся автоматически.</span>`
+      : ""}`;
+}
+
+function viewResume(){
+  return `
+    <p class="eyebrow">Документ</p>
+    <h2>Резюме</h2>
+    <p>Профессиональный опыт, проекты и инструменты Дмитрия Козлова.</p>
+    <a class="glass action" href="${ASSETS.resume}" download="Дмитрий Козлов — резюме.pdf" data-resume>Скачать PDF ↓</a>
+    <a class="glass action" href="${ASSETS.resume}" target="_blank" rel="noopener">Открыть документ ↗</a>
+    <span class="notice" id="resumeNote" hidden>Файл <b>assets/resume.pdf</b> не найден в папке проекта.</span>`;
+}
+
+/* ============================================================
+   Переключение вкладок и переход в ноутбук
+   ============================================================ */
+function openWorkspace(){
+  clearTimeout(autoOpenTimer);hasOpened=true;
+  if (document.body.classList.contains("working")) return;
+  lastFocus = document.activeElement;
+  document.body.classList.add("working");
+  $("workspace").inert = false;
+  $("hero").inert = true;
+}
+
+function show(tab, { focus = true } = {}){
+  active = tab;
+  trackEvent("section_view",{section_id:tab});
+  openWorkspace();
+  renderTabs(tab);
+  const views = {
+    profile: viewProfile, projects: viewProjects, results: viewResults,
+    career: viewCareer, skills: viewSkills, contacts: viewContacts, resume: viewResume
+  };
+  update((views[tab] || viewProfile)(), focus);
+  const btn = $("tab-" + tab);
+  if (btn) btn.scrollIntoView({ block:"nearest", inline:"nearest", behavior: reduced ? "instant" : "smooth" });
+}
+
+function update(html, focus = true){
+  countFrames.forEach(cancelAnimationFrame);countFrames.clear();
+  const c = $("content");
+  c.getAnimations().forEach(a => a.cancel());
+  c.innerHTML = html;
+  c.scrollTop = 0;
+  if (!reduced) c.animate(
+    [{ opacity:0, transform:"translateY(12px)" }, { opacity:1, transform:"translateY(0)" }],
+    { duration:320, easing:"cubic-bezier(.2,.8,.2,1)" }
+  );
+  countUp();
+  checkResume();
+  if (focus) c.focus({ preventScroll:true });
+}
+
+function home(){
+  clearTimeout(autoOpenTimer);
+  $("scrollHint").textContent="Прокрутите вниз, чтобы открыть проекты ↓";
+  if ($("zoom").open) $("zoom").close();
+  document.body.classList.remove("working");
+  $("workspace").inert = true;
+  $("hero").inert = false;
+  const target = (lastFocus && lastFocus.isConnected && lastFocus !== document.body) ? lastFocus : document.querySelector('[data-tab="projects"]');
+  target.focus({ preventScroll:true });
+}
+$("home").onclick = home;
+
+
+/* ===== Анимация показателей, завершается ровно на подтверждённом значении ===== */
+const countFrames=new Set();
+function countUp(){
+  $("content").querySelectorAll("[data-count]").forEach(el => {
+    const target = Number(el.dataset.count);
+    const pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
+    const fmt = n => pre + n.toLocaleString("ru-RU") + suf;
+    if (reduced) { el.textContent = fmt(target); return; }
+    const dur = 1100, t0 = performance.now();
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(target * e));
+      if (p < 1 && el.isConnected){const frame=requestAnimationFrame(tick);countFrames.add(frame);}
+      else el.textContent = fmt(target);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+/* ===== Проверка наличия PDF (не блокирует скачивание) ===== */
+let resumeChecked = null;
+function checkResume(){
+  const note = $("resumeNote");
+  if (!note) return;
+  if (resumeChecked === false) { note.hidden = false; return; }
+  if (resumeChecked === true || location.protocol === "file:") return;
+  fetch(ASSETS.resume, { method:"HEAD" })
+    .then(r => { resumeChecked = r.ok; if (!r.ok && $("resumeNote")) $("resumeNote").hidden = false; })
+    .catch(() => {});
+}
+
+/* ===== Увеличение скриншота с возвратом на прежнее место ===== */
+function zoom(i){
+  const p = projects[i];
+  zoomReturn = $("content").querySelector(`[data-zoom="${i}"]`);
+  $("zoomImage").src = "assets/" + p.image;
+  $("zoomImage").alt = p.name + " — оригинальный материал";
+  $("zoomTitle").textContent = p.name;
+  $("zoom").showModal();
+}
+$("closeZoom").onclick = () => $("zoom").close();
+$("zoom").onclick = e => { if (e.target === $("zoom")) $("zoom").close(); };
+$("zoom").addEventListener("close", () => {
+  if (zoomReturn && zoomReturn.isConnected){
+    zoomReturn.focus({ preventScroll:true });
+    zoomReturn.scrollIntoView({ block:"center", behavior: reduced ? "instant" : "smooth" });
+  }
+  zoomReturn = null;
+});
+
+/* ===== Делегирование кликов ===== */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-tab],[data-project],[data-tool],[data-zoom],[data-offer],[data-portrait],[data-photo-zoom]");
+  if (!el) return;
+  if (el.dataset.tab) return show(el.dataset.tab);
+  if (el.dataset.project !== undefined){ renderTabs("projects"); active = "projects"; return update(viewDetail(Number(el.dataset.project))); }
+  if (el.dataset.zoom !== undefined) return zoom(Number(el.dataset.zoom));
+  if (el.dataset.tool) return update(viewTool(el.dataset.tool));
+  if (el.hasAttribute("data-offer")){
+    if (!CONTACT.email) return;
+    const body = ["Компания:","Представитель:","Предложение или задача:","Формат работы:","Email:","Телефон:","Сообщение:",""].join("\n");
+    location.href = "mailto:" + CONTACT.email +
+      "?subject=" + encodeURIComponent("Предложение о работе") +
+      "&body=" + encodeURIComponent(body);
+  }
+});
+
+/* ===== Клавиатура ===== */
+$("tabs").addEventListener("keydown", e => {
+  const keys = Object.keys(tabs);
+  const i = keys.indexOf(active);
+  let next;
+  if (e.key === "ArrowRight") next = (i + 1) % keys.length;
+  if (e.key === "ArrowLeft")  next = (i + keys.length - 1) % keys.length;
+  if (e.key === "Home") next = 0;
+  if (e.key === "End")  next = keys.length - 1;
+  if (next === undefined) return;
+  e.preventDefault();
+  show(keys[next], { focus:false });
+  $("tab-" + keys[next]).focus();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("zoom").open && document.body.classList.contains("working")) home();
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-zoom]")){
+    e.preventDefault();
+    zoom(Number(e.target.dataset.zoom));
+  }
+  if (!document.body.classList.contains("working") && ["ArrowDown","PageDown"," "].includes(e.key)
+      && !e.target.closest("button,a")){
+    e.preventDefault(); show("projects");
+  }
+});
+
+/* ===== Прокрутка и свайп на главном экране ведут к ноутбуку ===== */
+let wheelLock = 0, touchY = null;
+addEventListener("wheel", e => {
+  if (document.body.classList.contains("working") || $("zoom").open) return;
+  e.preventDefault();
+  if (e.deltaY < 18 || Date.now() < wheelLock) return;
+  wheelLock = Date.now() + 1200;
+  show("projects");
+}, { passive:false });
+addEventListener("touchstart", e => { touchY = e.touches[0].clientY; }, { passive:true });
+addEventListener("touchend", e => {
+  if (touchY === null || document.body.classList.contains("working")) { touchY = null; return; }
+  const dy = touchY - e.changedTouches[0].clientY;
+  touchY = null;
+  if (dy > 60) show("projects");
+}, { passive:true });
+
+/* ===== Мягкая реакция фигуры на курсор ===== */
+if (matchMedia("(pointer:fine)").matches && !reduced){
+  $("hero").addEventListener("pointermove", e => {
+    const x = (e.clientX / innerWidth - .5) * 9;
+    const y = (e.clientY / innerHeight - .5) * 6;
+    document.documentElement.style.setProperty("--px", x.toFixed(1) + "px");
+    document.documentElement.style.setProperty("--py", y.toFixed(1) + "px");
+  });
+  $("hero").addEventListener("pointerleave", () => {
+    document.documentElement.style.setProperty("--px", "0px");
+    document.documentElement.style.setProperty("--py", "0px");
+  });
+}
+
+if(matchMedia("(pointer:fine)").matches&&!reduced){
+ document.addEventListener("pointermove",event=>{
+  const glass=event.target.closest(".glass");
+  if(!glass)return;
+  const rect=glass.getBoundingClientRect();
+  glass.style.setProperty("--light-x",((event.clientX-rect.left)/rect.width*100)+"%");
+  glass.style.setProperty("--light-y",((event.clientY-rect.top)/rect.height*100)+"%");
+ });
+}
+
+/* The complete assembly drops once, then its motion settles. */
+const badgeRig=$("badgeRig");
+let badgeMotion=null;
+function dropBadge(){
+ if(reduced)return;
+ badgeMotion=badgeRig.animate([
+  {transform:"translateY(-115vh) rotate(-8deg)"},
+  {transform:"translateY(13px) rotate(4deg)",offset:.56},
+  {transform:"translateY(-4px) rotate(-2.2deg)",offset:.72},
+  {transform:"translateY(1px) rotate(1deg)",offset:.86},
+  {transform:"translateY(0) rotate(0deg)"}
+ ],{duration:1750,delay:140,easing:"cubic-bezier(.22,.72,.28,1)",fill:"backwards"});
+}
+requestAnimationFrame(dropBadge);
+$("identity").addEventListener("pointerenter",()=>{
+ if(reduced||badgeMotion?.playState==="running")return;
+ badgeMotion=badgeRig.animate([
+  {transform:"rotate(0deg)"},{transform:"rotate(-1.7deg)",offset:.28},
+  {transform:"rotate(.9deg)",offset:.6},{transform:"rotate(0deg)"}
+ ],{duration:900,easing:"ease-out"});
+});
+
+/* Open the laptop automatically once per page visit. */
+let autoOpenTimer=null;
+let hasOpened=false;
+function scheduleAutoOpen(){
+ clearTimeout(autoOpenTimer);
+ if(hasOpened||document.hidden)return;
+ autoOpenTimer=setTimeout(()=>{
+  if(!document.hidden&&!$("zoom").open&&!document.body.classList.contains("working"))show("projects",{focus:document.activeElement===document.body});
+ },5500);
+}
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden)clearTimeout(autoOpenTimer);else scheduleAutoOpen();
+});
+scheduleAutoOpen();
+
+/* Owner-only reports live in the owner's Google Analytics account. */
+const ANALYTICS={measurementId:window.PORTFOLIO_CONFIG?.ga4||"",consentKey:"dk.portfolio.analytics"};
+let analyticsAllowed=false,analyticsLoaded=false;
+const analyticsConfigured=()=>/^G-[A-Z0-9]+$/.test(ANALYTICS.measurementId)&&/^https?:$/.test(location.protocol);
+function savedAnalyticsChoice(){try{return localStorage.getItem(ANALYTICS.consentKey)}catch{return null}}
+function analyticsPage(){return location.origin+location.pathname}
+function startAnalytics(){
+ if(analyticsLoaded)return;
+ analyticsLoaded=true;
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=function(){window.dataLayer.push(arguments)};
+ window.gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+ window.gtag("js",new Date());
+ window.gtag("config",ANALYTICS.measurementId,{
+  send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,
+  page_location:analyticsPage(),page_referrer:"",cookie_flags:"SameSite=Lax;Secure"
+ });
+ window.gtag("event","page_view",{page_location:analyticsPage(),page_referrer:"",page_title:"Дмитрий Козлов — портфолио"});
+ const tag=document.createElement("script");tag.async=true;
+ tag.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(ANALYTICS.measurementId);
+ document.head.append(tag);
+}
+function trackEvent(event,params={}){
+ if(!analyticsAllowed||!analyticsConfigured())return;
+ if(!["section_view","project_open","contact_click","resume_download","offer_draft"].includes(event))return;
+ const safe={page_location:analyticsPage(),page_referrer:""};
+ for(const key of ["section_id","project_id","contact_type"]){
+  if(params[key]&&/^[a-z0-9_-]{1,32}$/.test(params[key]))safe[key]=params[key];
+ }
+ window.gtag?.("event",event,safe);
+}
+function setAnalyticsConsent(granted){
+ analyticsAllowed=granted&&analyticsConfigured();
+ try{localStorage.setItem(ANALYTICS.consentKey,granted?"granted":"denied")}catch{}
+ if(analyticsAllowed){
+  if(analyticsLoaded)window.gtag?.("consent","update",{analytics_storage:"granted"});
+  else startAnalytics();
+ }else{
+  window.gtag?.("consent","update",{analytics_storage:"denied"});
+  document.cookie.split(";").forEach(cookie=>{
+   const name=cookie.trim().split("=")[0];
+   if(name==="_ga"||name.startsWith("_ga_")){
+    const labels=location.hostname.split(".");
+    const domains=["",...labels.map((_,i)=>"; domain=."+labels.slice(i).join("."))];
+    for(const domain of domains)document.cookie=name+"=; Max-Age=0; path=/"+domain;
+   }
+  });
+ }
+ document.getElementById("analyticsChoice")?.remove();
+}
+function showAnalyticsChoice(){
+ document.getElementById("analyticsChoice")?.remove();
+ const box=document.createElement("aside");box.id="analyticsChoice";box.className="analytics-choice";box.setAttribute("aria-label","Настройки аналитики");
+ box.innerHTML=analyticsConfigured()
+ ? `<h2>Настройки аналитики</h2><p>С вашего согласия статистика посещений помогает улучшать портфолио. Контактные данные и текст предложений в аналитику не передаются.</p><button class="glass" data-analytics="allow">Разрешить</button> <button class="glass" data-analytics="deny">Без аналитики</button>`
+ : `<h2>Настройки аналитики</h2><p>Аналитика пока не подключена.</p><button class="glass" data-analytics="close">Закрыть</button>`;
+ document.body.append(box);
+}
+document.addEventListener("click",event=>{
+ const action=event.target.closest("[data-analytics]");
+ if(action){
+  if(action.dataset.analytics==="close")document.getElementById("analyticsChoice")?.remove();
+  else setAnalyticsConsent(action.dataset.analytics==="allow");
+ }
+ if(event.target.closest("[data-privacy]"))showAnalyticsChoice();
+ const link=event.target.closest("a[href]");
+ if(link){
+  const href=link.getAttribute("href");
+  const type=href.startsWith("tel:")?"phone":href.startsWith("mailto:")?"email":href.startsWith("https://t.me/")?"telegram":"";
+  if(type)trackEvent("contact_click",{contact_type:type});
+  if(link.hasAttribute("data-resume"))trackEvent("resume_download");
+ }
+ if(event.target.closest("[data-offer]"))trackEvent("offer_draft");
+});
+if(analyticsConfigured()){
+ if(savedAnalyticsChoice()==="granted"){analyticsAllowed=true;startAnalytics()}
+ else if(!savedAnalyticsChoice())showAnalyticsChoice();
+}
+
+
+let portraitZoom=1;
+document.addEventListener("click",event=>{
+ const zoomButton=event.target.closest("[data-photo-zoom]");
+ if(zoomButton){
+  clearTimeout(autoOpenTimer);
+  portraitZoom=Math.max(.88,Math.min(1.12,portraitZoom+Number(zoomButton.dataset.photoZoom)*.04));
+  document.documentElement.style.setProperty("--portrait-scale",portraitZoom.toFixed(2));
+  $("photoZoomValue").textContent=Math.round(portraitZoom*100)+"%";
+  document.querySelector('[data-photo-zoom="-1"]').disabled=portraitZoom<=.88001;
+  document.querySelector('[data-photo-zoom="1"]').disabled=portraitZoom>=1.11999;
+ }
+ if(event.target.closest("[data-portrait]")){
+  zoomReturn=event.target.closest("[data-portrait]");
+  $("zoomImage").src="assets/portrait.jpg";$("zoomImage").alt="Фотография Дмитрия Козлова";$("zoomTitle").textContent="Дмитрий Козлов";$("zoom").showModal();
+ }
+});
+
+function openLinkedSection(){
+ const alias={contact:"contacts",about:"profile"};
+ const name=location.hash.slice(1);
+ const tab=alias[name]||name;
+ if(Object.hasOwn(tabs,tab)){show(tab,{focus:false});return true}
+ return false;
+}
+window.addEventListener("hashchange",openLinkedSection);
+document.querySelector(".skip").addEventListener("click",event=>{event.preventDefault();show("profile")});
+/* ===== Старт ===== */
+if(!openLinkedSection())renderTabs(active);
+
+</script>
+</body>
+</html>
