@@ -562,13 +562,7 @@ body.working .device{transform:translate(0,0) scale(1) rotateX(0)}
 #tabs button{padding:10px 8px;font-size:12px}
 #content{padding:24px}
 #content h2{font-size:clamp(25px,2.4vw,36px)}
-#person{transform:translate(var(--px,0),var(--py,0)) scale(var(--portrait-scale,1));transform-origin:50% 70%;animation:portrait-breathe 9s ease-in-out infinite}
 body.working #person{animation-play-state:paused}
-@keyframes portrait-breathe{0%,100%{scale:1}50%{scale:1.009}}
-#photoZoom{position:absolute;left:3.5%;bottom:9%;z-index:4;display:flex;align-items:center;padding:3px 5px;gap:3px}
-#photoZoom button{width:34px;height:34px;font-size:21px;line-height:1;border-radius:50%}
-#photoZoom button:disabled{opacity:.3;cursor:default}
-#photoZoom output{font-size:11px;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
 .badge-open-hint{display:block;margin-top:8px;font-size:10px;font-weight:800;text-align:right;color:#253f5a}
 #identity:focus-visible{outline:3px solid #244e78;outline-offset:6px}
 #identity.badge-shell:hover .badge-open-hint{text-decoration:underline;text-underline-offset:3px}
@@ -598,13 +592,72 @@ body.working #person{animation-play-state:paused}
  #deck{display:block;height:16px;flex-shrink:0}.keyboard,.trackpad{display:none}
  .screenbar{font-size:10px}.screenbar button{font-size:11px;padding:5px 8px}
  #tabs button{padding:10px 11px;font-size:12px}#content{padding:18px 14px}
- #photoZoom{left:5%;bottom:5%;padding:2px 4px}#photoZoom button{width:30px;height:30px;font-size:19px}#photoZoom output{font-size:10px;min-width:34px}
  .badge-open-hint{font-size:6px;margin-top:5px}
  .profile-overview{grid-template-columns:95px 1fr;gap:14px}
  .profile-avatar img{width:95px;height:130px}.profile-avatar>span{font-size:8px;padding:5px}
  .profile-current>div{padding-left:8px}.profile-current strong{font-size:13px}.profile-current span{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){#person{animation:none;scale:1}}
+
+
+#person{transform:translate(var(--px,0),var(--py,0));animation:none;scale:1;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .65s}
+body.departing #person{transform:translate(-5vw,4vh);opacity:.2}
+body.departing #hero h1,body.departing .positioning{opacity:0;translate:0 -20px;transition:opacity .4s,translate .6s}
+body.departing #badgeRig{opacity:0;translate:0 -45px;transition:opacity .4s,translate .6s}
+body.working #hero{transform:none;transition:opacity .7s}
+#scrollHint{cursor:pointer;padding:9px 14px;z-index:5}
+#bootScreen{position:absolute;inset:0;z-index:8;overflow:hidden;background:#050a11;opacity:1;transition:opacity .42s ease;pointer-events:none}
+.boot-power{position:absolute;left:50%;top:48%;translate:-50% -50%;font:400 56px/1 system-ui;color:#d9ecf6;opacity:.1;transition:opacity .35s,text-shadow .4s}
+body.screen-powered .boot-power{opacity:1;text-shadow:0 0 25px #c7e9ffad}
+.boot-face{position:absolute;inset:0;display:grid;grid-template-columns:48% 52%;align-items:center;background:radial-gradient(ellipse at 30% 50%,#d1dce9,#9eafc5);opacity:0;translate:0 20px;transition:opacity .6s,translate .6s}
+.boot-face>img{width:100%;height:100%;object-fit:contain;object-position:50% bottom;filter:drop-shadow(0 10px 12px #354a6640)}
+.boot-face>div{padding:10%;color:#142436}
+.boot-face span{font-size:clamp(20px,3vw,44px);line-height:1.04;font-weight:800;letter-spacing:-.04em}
+.boot-face p{font-size:clamp(11px,1.3vw,18px);margin-top:16px;line-height:1.5}
+body.face-arrived .boot-face{opacity:1;translate:0 0}
+body.screen-ready #bootScreen{opacity:0}
+#badgeDialog{width:min(650px,calc(100vw - 28px));max-height:88dvh;margin:auto;padding:0;border:0;border-radius:26px;background:transparent;overflow:auto;overscroll-behavior:contain;color:#142536;scrollbar-width:thin;box-shadow:0 35px 100px #112c4b66}
+#badgeDialog::backdrop{background:#1b2f445c;backdrop-filter:blur(5px)}
+.badge-close{position:sticky;float:right;top:14px;right:14px;margin:14px 14px -54px 0;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid #fff9;background:#d8e5f1c9;box-shadow:inset 0 1px 2px white;font-size:20px}
+.badge-expanded{position:relative;padding:50px 30px 28px;border:3px solid #effaff;border-radius:26px;background:linear-gradient(145deg,#e6f4fbd4,#e7eef5b5 44%,#dbeaf3d9);box-shadow:inset 0 3px 4px #fff,inset 4px 0 6px #ffffffd9,inset -4px 0 5px #50728c80,inset 0 -4px 6px #f4fcff;backdrop-filter:blur(1px)}
+.badge-expanded::before{content:"";position:absolute;inset:6px;border:1px solid #ffffffcf;border-radius:19px;pointer-events:none;box-shadow:inset 1px 0 3px #3961804d}
+.badge-expanded-top{position:absolute;top:17px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;height:17px}
+.badge-expanded-top i{width:15px;height:15px;border:2px solid #f4fbff;border-radius:50%;box-shadow:inset 0 1px 2px #3c617f7d}
+.badge-expanded-top>span{width:80px;height:14px;border:2px solid #f1faff;border-radius:9px;box-shadow:inset 0 1px 2px #3c617f7d}
+.personal-badge-heading{display:grid;grid-template-columns:1fr 100px;gap:15px;align-items:start}
+.personal-badge-heading h2{font-size:31px;line-height:1.1;letter-spacing:-.045em;margin:8px 0 12px}
+.personal-badge-heading p{font-size:13px;line-height:1.6}
+.badge-portrait{padding:0;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px #31516a33}
+.badge-portrait img{width:100px;height:128px;object-fit:cover;object-position:center 25%}
+.personal-location{margin-top:14px;font-size:12px;color:var(--ink-soft)}
+.badge-expanded h3{margin:24px 0 10px;font-size:18px;letter-spacing:-.02em}
+.badge-expanded>p{font-size:14px;line-height:1.65}
+.personal-current,.personal-career,.personal-results{display:grid;gap:10px}
+.personal-current>div,.personal-career>div,.personal-results>div{padding:12px 0;border-top:1px solid #486b852e}
+.personal-current strong,.personal-current span,.personal-current small,.personal-career strong,.personal-career span,.personal-career small{display:block}
+.personal-current span,.personal-career span{font-size:13px;margin:3px 0}
+.personal-current small,.personal-career small{font-size:11px;color:var(--ink-soft)}
+.personal-results p{font-size:13px;line-height:1.8;margin-top:8px}
+.personal-contacts{display:flex;flex-wrap:wrap;gap:5px}.personal-contacts .action{font-size:12px;padding:8px 12px}
+.personal-projects{margin-top:15px;padding-top:15px;border-top:1px solid #486b852e}
+/* Raised clear silicone with a soft rounded rim and a transparent centre. */
+#identity.badge-shell{border:3px solid #f0fbffb8;border-radius:23px;background:linear-gradient(135deg,#dff4ff14,transparent 50%,#b1daee12);backdrop-filter:blur(0px) saturate(1.05);-webkit-backdrop-filter:blur(0px) saturate(1.05);box-shadow:inset 0 4px 4px #fffffffa,inset 5px 0 6px #e4f8ffd9,inset -5px 0 6px #54758d7d,inset 0 -4px 6px #f2fbff,0 13px 28px #173a553d,0 0 18px #d5f3ff70;transition:box-shadow .3s}
+#identity.badge-shell::before{inset:5px;border:2px solid #ffffffa6;border-radius:16px;background:linear-gradient(100deg,#ffffff33,transparent 8%,transparent 93%,#ddf5ff55);box-shadow:inset 2px 0 3px #4167833d,inset -1px 0 2px #fff}
+#identity.badge-shell::after{inset:11px 9px 9px;border-radius:12px;border:1px solid #e8faff4d;background:linear-gradient(125deg,#ffffff14,transparent 24%,transparent 83%,#ffffff12)}
+#identity.badge-shell:hover{box-shadow:inset 0 4px 4px #fff,inset 5px 0 6px #edfcff,inset -5px 0 6px #54758d8c,inset 0 -4px 6px #f2fbff,0 18px 34px #173a554d,0 0 22px #ddf7ff99}
+.badge-open-hint{margin-top:10px;padding-top:6px;border-top:1px solid #42627c40;font-size:10px;color:#23455f}
+@media(max-width:760px){
+ #scrollHint{display:block;bottom:2.5%;left:50%;font-size:10px;width:90%}
+ #identity.badge-shell{border-width:2px;border-radius:13px}
+ #identity.badge-shell::before{inset:3px;border-width:1px;border-radius:9px}
+ #identity.badge-shell::after{inset:6px;border-radius:7px}
+ .badge-open-hint{font-size:6px;padding-top:4px;margin-top:6px}
+ .badge-expanded{padding:47px 19px 22px;border-radius:22px}
+ .personal-badge-heading{grid-template-columns:1fr 75px;gap:12px}
+ .personal-badge-heading h2{font-size:25px}.personal-badge-heading .eyebrow{font-size:9px}
+ .badge-portrait img{width:75px;height:105px}
+ .boot-face{grid-template-columns:47% 53%}.boot-face>div{padding:6%}
+}
 
 </style>
 </head>
@@ -654,7 +707,7 @@ body.working #person{animation-play-state:paused}
 
   <div id="badgeRig">
     <img class="badge-hardware" src="assets/badge-hardware.webp" alt="" aria-hidden="true">
-    <button id="identity" class="badge-shell" data-tab="profile" aria-label="Дмитрий Козлов — открыть профиль">
+    <button id="identity" class="badge-shell" data-badge aria-label="Дмитрий Козлов — открыть профиль">
       <span class="badge-rivet first" aria-hidden="true"></span>
       <span class="badge-rivet second" aria-hidden="true"></span>
       <span class="badge-slot" aria-hidden="true"></span>
@@ -670,8 +723,7 @@ body.working #person{animation-play-state:paused}
     </button>
   </div>
 
-  <div id="photoZoom" class="glass" role="group" aria-label="Масштаб фотографии"><button data-photo-zoom="-1" aria-label="Уменьшить фотографию">−</button><output id="photoZoomValue" aria-live="polite">100%</output><button data-photo-zoom="1" aria-label="Увеличить фотографию">+</button></div>
-  <div id="scrollHint">Ноутбук откроется автоматически · или прокрутите вниз ↓</div>
+  <button id="scrollHint" aria-label="Перейти к ноутбуку прокруткой или нажатием">Прокрутите вниз — ноутбук включится ↓</button>
 </section>
 
 <!-- ===== Ноутбук ===== -->
@@ -679,6 +731,7 @@ body.working #person{animation-play-state:paused}
   <div class="device"><img class="notebook-photo" src="assets/notebook.webp" alt="Серебристый ноутбук с интерактивным экраном" aria-hidden="true">
     <div id="lid">
       <div id="display">
+        <div id="bootScreen" hidden aria-hidden="true"><div class="boot-power">⏻</div><div class="boot-face"><img src="assets/person.webp" alt=""><div><span>ДМИТРИЙ КОЗЛОВ</span><p>Логистика · Аналитика · Автоматизация</p></div></div></div>
         <div class="screenbar">
           <span class="dots" aria-hidden="true">● ● ●</span>
           <span class="title">Дмитрий Козлов · Портфолио</span>
@@ -693,6 +746,7 @@ body.working #person{animation-play-state:paused}
   </div>
 </main>
 
+<dialog id="badgeDialog" aria-label="Личная карточка Дмитрия Козлова"><button id="closeBadge" class="badge-close" aria-label="Закрыть бейдж">✕</button><article id="badgeDetails" class="badge-expanded"></article></dialog>
 <dialog id="zoom" aria-label="Увеличенное изображение проекта">
   <div class="zoomtop">
     <span id="zoomTitle"></span>
@@ -1204,27 +1258,55 @@ function viewResume(){
 /* ============================================================
    Переключение вкладок и переход в ноутбук
    ============================================================ */
-function openWorkspace(){
-  clearTimeout(autoOpenTimer);hasOpened=true;
-  if (document.body.classList.contains("working")) return;
-  lastFocus = document.activeElement;
-  document.body.classList.add("working");
-  $("workspace").inert = false;
-  $("hero").inert = true;
+let journeyRunning=false;
+let journeyToken=0;
+let destination={tab:"projects",focus:true};
+const pause=milliseconds=>new Promise(resolve=>setTimeout(resolve,milliseconds));
+function renderSection(tab,focus,trackView=true){
+ active=tab;
+ if(trackView)trackEvent("section_view",{section_id:tab});
+ renderTabs(tab);
+ const views={profile:viewProfile,projects:viewProjects,results:viewResults,career:viewCareer,skills:viewSkills,contacts:viewContacts,resume:viewResume};
+ update((views[tab]||viewProfile)(),focus);
+ $("tab-"+tab)?.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});
 }
-
-function show(tab, { focus = true } = {}){
-  active = tab;
-  trackEvent("section_view",{section_id:tab});
-  openWorkspace();
-  renderTabs(tab);
-  const views = {
-    profile: viewProfile, projects: viewProjects, results: viewResults,
-    career: viewCareer, skills: viewSkills, contacts: viewContacts, resume: viewResume
-  };
-  update((views[tab] || viewProfile)(), focus);
-  const btn = $("tab-" + tab);
-  if (btn) btn.scrollIntoView({ block:"nearest", inline:"nearest", behavior: reduced ? "instant" : "smooth" });
+function show(tab,{focus=true}={}){
+ if(!Object.hasOwn(tabs,tab))return;
+ if($("badgeDialog").open)$("badgeDialog").close();
+ destination={tab,focus};
+ if(journeyRunning)return;
+ if(document.body.classList.contains("working")){renderSection(tab,focus);return}
+ startJourney();
+}
+async function startJourney(){
+ journeyRunning=true;
+ const token=++journeyToken;
+ lastFocus=document.activeElement;
+ $("hero").inert=true;
+ $("workspace").inert=true;
+ $("workspace").setAttribute("aria-busy","true");
+ renderSection(destination.tab,false,false);
+ if(reduced){
+  document.body.classList.add("working");
+ }else{
+  document.body.classList.add("departing");
+  await pause(350);if(token!==journeyToken)return;
+  $("bootScreen").hidden=false;
+  document.body.classList.add("working","journey");
+  await pause(500);if(token!==journeyToken)return;
+  document.body.classList.add("screen-powered");
+  await pause(320);if(token!==journeyToken)return;
+  document.body.classList.add("face-arrived");
+  await pause(1000);if(token!==journeyToken)return;
+  document.body.classList.add("screen-ready");
+  await pause(430);if(token!==journeyToken)return;
+ }
+ $("bootScreen").hidden=true;
+ document.body.classList.remove("departing","journey","screen-powered","face-arrived","screen-ready");
+ $("workspace").inert=false;
+ $("workspace").removeAttribute("aria-busy");
+ journeyRunning=false;
+ renderSection(destination.tab,destination.focus);
 }
 
 function update(html, focus = true){
@@ -1243,14 +1325,14 @@ function update(html, focus = true){
 }
 
 function home(){
-  clearTimeout(autoOpenTimer);
-  $("scrollHint").textContent="Прокрутите вниз, чтобы открыть проекты ↓";
-  if ($("zoom").open) $("zoom").close();
-  document.body.classList.remove("working");
-  $("workspace").inert = true;
-  $("hero").inert = false;
-  const target = (lastFocus && lastFocus.isConnected && lastFocus !== document.body) ? lastFocus : document.querySelector('[data-tab="projects"]');
-  target.focus({ preventScroll:true });
+ ++journeyToken;journeyRunning=false;
+ if($("zoom").open)$("zoom").close();
+ $("bootScreen").hidden=true;
+ document.body.classList.remove("working","departing","journey","screen-powered","face-arrived","screen-ready");
+ $("workspace").inert=true;$("workspace").removeAttribute("aria-busy");
+ $("hero").inert=false;
+ const target=lastFocus&&lastFocus.isConnected&&lastFocus!==document.body?lastFocus:$("scrollHint");
+ target.focus({preventScroll:true});
 }
 $("home").onclick = home;
 
@@ -1308,7 +1390,7 @@ $("zoom").addEventListener("close", () => {
 
 /* ===== Делегирование кликов ===== */
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-tab],[data-project],[data-tool],[data-zoom],[data-offer],[data-portrait],[data-photo-zoom]");
+  const el = e.target.closest("[data-tab],[data-project],[data-tool],[data-zoom],[data-offer],[data-portrait]");
   if (!el) return;
   if (el.dataset.tab) return show(el.dataset.tab);
   if (el.dataset.project !== undefined){ renderTabs("projects"); active = "projects"; return update(viewDetail(Number(el.dataset.project))); }
@@ -1338,6 +1420,7 @@ $("tabs").addEventListener("keydown", e => {
   $("tab-" + keys[next]).focus();
 });
 document.addEventListener("keydown", e => {
+  if($("badgeDialog").open)return;
   if (e.key === "Escape" && !$("zoom").open && document.body.classList.contains("working")) home();
   if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-zoom]")){
     e.preventDefault();
@@ -1352,7 +1435,7 @@ document.addEventListener("keydown", e => {
 /* ===== Прокрутка и свайп на главном экране ведут к ноутбуку ===== */
 let wheelLock = 0, touchY = null;
 addEventListener("wheel", e => {
-  if (document.body.classList.contains("working") || $("zoom").open) return;
+  if (document.body.classList.contains("working") || journeyRunning || $("zoom").open || $("badgeDialog").open || e.target.closest(".analytics-choice")) return;
   e.preventDefault();
   if (e.deltaY < 18 || Date.now() < wheelLock) return;
   wheelLock = Date.now() + 1200;
@@ -1360,7 +1443,7 @@ addEventListener("wheel", e => {
 }, { passive:false });
 addEventListener("touchstart", e => { touchY = e.touches[0].clientY; }, { passive:true });
 addEventListener("touchend", e => {
-  if (touchY === null || document.body.classList.contains("working")) { touchY = null; return; }
+  if (touchY === null || journeyRunning || $("badgeDialog").open || document.body.classList.contains("working")) { touchY = null; return; }
   const dy = touchY - e.changedTouches[0].clientY;
   touchY = null;
   if (dy > 60) show("projects");
@@ -1411,21 +1494,6 @@ $("identity").addEventListener("pointerenter",()=>{
   {transform:"rotate(.9deg)",offset:.6},{transform:"rotate(0deg)"}
  ],{duration:900,easing:"ease-out"});
 });
-
-/* Open the laptop automatically once per page visit. */
-let autoOpenTimer=null;
-let hasOpened=false;
-function scheduleAutoOpen(){
- clearTimeout(autoOpenTimer);
- if(hasOpened||document.hidden)return;
- autoOpenTimer=setTimeout(()=>{
-  if(!document.hidden&&!$("zoom").open&&!document.body.classList.contains("working"))show("projects",{focus:document.activeElement===document.body});
- },5500);
-}
-document.addEventListener("visibilitychange",()=>{
- if(document.hidden)clearTimeout(autoOpenTimer);else scheduleAutoOpen();
-});
-scheduleAutoOpen();
 
 /* Owner-only reports live in the owner's Google Analytics account. */
 const ANALYTICS={measurementId:window.PORTFOLIO_CONFIG?.ga4||"",consentKey:"dk.portfolio.analytics"};
@@ -1507,22 +1575,40 @@ if(analyticsConfigured()){
 }
 
 
-let portraitZoom=1;
 document.addEventListener("click",event=>{
- const zoomButton=event.target.closest("[data-photo-zoom]");
- if(zoomButton){
-  clearTimeout(autoOpenTimer);
-  portraitZoom=Math.max(.88,Math.min(1.12,portraitZoom+Number(zoomButton.dataset.photoZoom)*.04));
-  document.documentElement.style.setProperty("--portrait-scale",portraitZoom.toFixed(2));
-  $("photoZoomValue").textContent=Math.round(portraitZoom*100)+"%";
-  document.querySelector('[data-photo-zoom="-1"]').disabled=portraitZoom<=.88001;
-  document.querySelector('[data-photo-zoom="1"]').disabled=portraitZoom>=1.11999;
- }
  if(event.target.closest("[data-portrait]")){
   zoomReturn=event.target.closest("[data-portrait]");
   $("zoomImage").src="assets/portrait.jpg";$("zoomImage").alt="Фотография Дмитрия Козлова";$("zoomTitle").textContent="Дмитрий Козлов";$("zoom").showModal();
  }
 });
+
+function openBadge(){
+ if(journeyRunning)return;
+ const from=$("identity").getBoundingClientRect();
+ $("badgeDetails").innerHTML=`
+  <div class="badge-expanded-top" aria-hidden="true"><i></i><span></span><i></i></div>
+  <header class="personal-badge-heading"><div><p class="eyebrow">Профессиональная карточка · 2026</p><h2>Дмитрий Козлов</h2><p>Логистика • Аналитика • Автоматизация • Разработка цифровых решений</p></div><button class="badge-portrait" data-portrait aria-label="Увеличить фото Дмитрия"><img src="assets/portrait.jpg" alt="Дмитрий Козлов"></button></header>
+  <p class="personal-location">Ульяновск</p>
+  <h3>Сейчас работаю</h3><div class="personal-current">${career.filter(c=>c.parallel).map(c=>`<div><strong>${esc(c.company)}</strong><span>${esc(c.role)}</span><small>${esc(c.period)}</small></div>`).join("")}</div>
+  <h3>Мои направления</h3><p>Аналитика запасов и отчётности, учёт ККТ и ФН, взаимодействие с сервисными партнёрами, Python-автоматизация и разработка веб-панелей.</p>
+  <h3>Опыт работы</h3><div class="personal-career">${career.map(c=>`<div><strong>${esc(c.company)}</strong><span>${esc(c.role)}</span><small>${esc(c.period)}</small></div>`).join("")}</div>
+  <h3>Подтверждённые результаты</h3><div class="personal-results">${Object.entries(results).map(([company,data])=>`<div><strong>${esc(company)}</strong><p>${data.metrics.map(m=>esc((m.prefix||"")+m.value.toLocaleString("ru-RU")+(m.suffix||"")+" — "+m.label)).join("<br>")}</p></div>`).join("")}</div>
+  <h3>Связаться со мной</h3><div class="personal-contacts"><a class="glass action" href="tel:${CONTACT.phone}">Позвонить</a><a class="glass action" href="mailto:${CONTACT.email}">${CONTACT.email}</a><a class="glass action" href="${CONTACT.telegram}" target="_blank" rel="noreferrer">Telegram ↗</a><a class="glass action" href="${ASSETS.resume}" download="Дмитрий Козлов — резюме.pdf" data-resume>Резюме PDF ↓</a></div>
+  <div class="personal-projects">${actionBtn("Посмотреть проекты в ноутбуке",'data-tab="projects"')}</div>`;
+ $("badgeDialog").showModal();$("badgeDialog").scrollTop=0;
+ if(!reduced){
+  const to=$("badgeDetails").getBoundingClientRect();
+  $("badgeDetails").animate([
+   {opacity:.25,transform:`translate(${from.x+from.width/2-to.x-to.width/2}px,${from.y+from.height/2-to.y-to.height/2}px) scale(${from.width/to.width})`},
+   {opacity:1,transform:"translate(0,0) scale(1)"}
+  ],{duration:570,easing:"cubic-bezier(.2,.8,.2,1)"});
+ }
+ trackEvent("section_view",{section_id:"personal_badge"});
+}
+$("identity").addEventListener("click",openBadge);
+$("closeBadge").onclick=()=>$("badgeDialog").close();
+$("badgeDialog").addEventListener("click",event=>{if(event.target===$("badgeDialog"))$("badgeDialog").close()});
+$("scrollHint").onclick=()=>show("projects");
 
 function openLinkedSection(){
  const alias={contact:"contacts",about:"profile"};
